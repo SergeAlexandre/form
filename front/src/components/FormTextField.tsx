@@ -23,6 +23,7 @@ export default function FormTextField({
             <InputText
                 id={id}
                 className={className}
+                required={required}
                 {...inputProps}
             />
         </div>

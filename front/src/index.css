@@ -1,100 +1,53 @@
-/* PrimeReact CSS imports */
 @import 'primereact/resources/themes/lara-light-blue/theme.css';
-/*@import 'primereact/resources/themes/mdc-dark-indigo/theme.css';*/
 @import 'primereact/resources/primereact.min.css';
 @import 'primeicons/primeicons.css';
 
-/* Default CSS reset and base styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
 html {
-  font-size: 14px;
+  font-size: 12px;
 }
 
-/* Layout and spacing improvements only, no theming overrides */
 .card, .p-card {
-  /* background: #23283a; */
   border-radius: 18px;
-  /* box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18); */
   padding: 2.5rem 2rem;
   margin: 2rem auto;
   max-width: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
+  background: var(--surface-card, #fff);
 }
 
 .field {
-  margin-bottom: 0.7rem;
+  margin-bottom: 1rem;
   display: flex;
   align-items: center;
   gap: 1.2rem;
+  width: 100%;
 }
 
 label {
   font-weight: 600;
-  /* color: #e0e6f1; */
   margin-bottom: 0;
   min-width: 130px;
   text-align: right;
   flex-shrink: 0;
-}
-
-input.p-inputtext, .p-password-input {
-  border-radius: 8px;
-  /* border: 1.5px solid #3a3f51; */
-  /* background: #23283a; */
-  /* color: #e0e6f1; */
-  padding: 0.4rem 0.7rem;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-}
-input.p-inputtext:focus, .p-password-input:focus {
-  /* border-color: #42a5f5; */
-  outline: none;
-}
-
-.p-inputswitch {
-  border-radius: 999px;
-}
-
-.p-button, button {
-  border-radius: 8px !important;
-  padding: 0.7rem 1.5rem !important;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.p-button:hover, button:hover {
-  /* background: #42a5f5 !important; */
-  /* color: #fff !important; */
-  /* box-shadow: 0 2px 8px 0 rgba(66,165,245,0.15); */
+  color: var(--text-color, #495057);
 }
 
 .p-card-title {
   font-size: 2rem;
   font-weight: 700;
-  /* color: #90caf9; */
   margin-bottom: 2rem;
   letter-spacing: 0.5px;
+  color: var(--primary-color, #2196f3);
+}
+
+.p-inputtext,
+.p-password-input {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  font-size: 0.95rem;
 }
 
 @media (max-width: 600px) {
@@ -105,9 +58,4 @@ input.p-inputtext:focus, .p-password-input:focus {
   .p-card-title {
     font-size: 1.3rem;
   }
-}
-
-
-html {
-  font-size: 12px;
 }
