@@ -4,7 +4,7 @@ interface FormTextFieldProps {
     id: string;
     label: string;
     required?: boolean;
-    className?: string;
+    size?: number;
     [key: string]: any; // Allow forwarding of other InputText props
 }
 
@@ -12,7 +12,7 @@ export default function FormTextField({
     id, 
     label, 
     required = false, 
-    className = "w-full",
+    size = 20,
     ...inputProps 
 }: FormTextFieldProps) {
     return (
@@ -22,8 +22,8 @@ export default function FormTextField({
             </label>
             <InputText
                 id={id}
-                className={className}
                 required={required}
+                size={size}
                 {...inputProps}
             />
         </div>

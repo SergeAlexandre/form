@@ -50,6 +50,23 @@ label {
   font-size: 0.95rem;
 }
 
+.form-btn-wide {
+  min-width: 70px;
+  width: 70px;
+  text-align: center;
+}
+
+.form-btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+.form-btn-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
 @media (max-width: 600px) {
   .card, .p-card {
     padding: 1.2rem 0.5rem;
