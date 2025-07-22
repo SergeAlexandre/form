@@ -33,6 +33,10 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
         setData(prev => setNestedValue(prev, field, e.value));
     };
 
+    const handleNumberChange = (field: string, e: { value: number | null }) => {
+        setData(prev => setNestedValue(prev, field, e.value));
+    };
+
     const handleApply = () => {
         console.log("Apply: Pgadmin form data:", data);
         // Add your form submission logic here

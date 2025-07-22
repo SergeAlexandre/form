@@ -81,3 +81,14 @@ Arrange for the Cancel button of each form close its container Dialog
 Rename handleChange to handleTextChange
 
 Modify formFields/FormTextField and associated handleTextChange in both PgAdminForm and RedisForm to be able to set inner field like 'commander.host" or "commander.server.host"
+
+Yes, do it for all other field type in formField folder
+
+seems handleBooleanChange has not being adjusted
+
+remove   <FormTextField id="commander.host" .... from pgAdminForm
+
+setNestedValue function is duplicated
+
+On the model of formTextField, create a component FormNumberField which will mutualize label and InputNumber. Expose the maxFractionDigits property with a default of 0
+

@@ -8,6 +8,7 @@ import FormTextAreaField from "./formFields/FormTextAreaField";
 import { setNestedValue } from "../utils/object";
 import { Fieldset } from 'primereact/fieldset';
 import FormPasswordField from "./formFields/FormPasswordField.tsx";
+import FormNumberField from "./formFields/FormNumberField.tsx";
 
 interface RedisFormProps {
     onCancel?: () => void;
@@ -18,13 +19,13 @@ const initialRedisStackParams: RedisStackParams = {
     createNamespace: false,
     namespace: "",
     redis: {
-        replicaCount: 0,
+        replicaCount: 1,
         password: ""
     },
     commander: {
-        enabled: false,
+        enabled: true,
         host: "",
-        tls: false
+        tls: true
     },
     usage: null
 };
@@ -37,6 +38,10 @@ export default function RedisForm({ onCancel }: RedisFormProps) {
     };
 
     const handleBooleanChange = (field: string, e: { value: boolean }) => {
+        setData(prev => setNestedValue(prev, field, e.value));
+    };
+
+    const handleNumberChange = (field: string, e: { value: number | null }) => {
         setData(prev => setNestedValue(prev, field, e.value));
     };
 
@@ -61,6 +66,7 @@ export default function RedisForm({ onCancel }: RedisFormProps) {
             <FormTextAreaField id="usage" label="Usage" value={data.usage ?? ""} onChange={handleTextChange} />
 
             <Fieldset legend={"Redis"}>
+                <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={data.redis.replicaCount} onChange={handleNumberChange} required/>
                 <FormPasswordField id="redis-password" field="redis.password" label="Password" value={data.redis.password} onChange={handleTextChange} required/>
             </Fieldset>
 

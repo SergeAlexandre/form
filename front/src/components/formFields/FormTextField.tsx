@@ -24,7 +24,7 @@ export default function FormTextField({
     return (
         <div className="field">
             <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {label} {required && "*"}
+                {required && "*"} {label}:
             </label>
             <InputText
                 id={id}

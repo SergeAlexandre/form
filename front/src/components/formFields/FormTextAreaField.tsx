@@ -15,7 +15,7 @@ export default function FormTextAreaField({
   id,
   label,
   required = false,
-  size = 20,
+  size = 30,
   value,
   field,
   onChange,
@@ -24,7 +24,7 @@ export default function FormTextAreaField({
   return (
     <div className="field">
       <label htmlFor={id} className="block text-sm font-medium mb-2">
-        {label} {required && "*"}
+        {required && "*"} {label}:
       </label>
       <InputTextarea
         id={id}

@@ -20,7 +20,7 @@ export default function FormBooleanField({
     return (
         <div className="field flex items-center gap-2">
             <label htmlFor={id} className="block text-sm font-medium mb-0 min-w-[120px]">
-                {label}
+                {label}:
             </label>
             <InputSwitch
                 id={id}
