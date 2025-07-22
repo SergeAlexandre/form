@@ -80,4 +80,4 @@ Arrange for the Cancel button of each form close its container Dialog
 
 Rename handleChange to handleTextChange
 
-Modify formFields/FormTextField and associated  to be able to set inner field like 'commander.host" or "commander.server.host"
+Modify formFields/FormTextField and associated handleTextChange in both PgAdminForm and RedisForm to be able to set inner field like 'commander.host" or "commander.server.host"

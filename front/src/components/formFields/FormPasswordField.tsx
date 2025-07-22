@@ -4,9 +4,10 @@ interface FormPasswordFieldProps {
     id: string;
     label: string;
     value: string;
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onChange: (field: string, e: React.ChangeEvent<HTMLInputElement>) => void;
     required?: boolean;
     size?: number;
+    field?: string;
     [key: string]: any; // Allow forwarding of other Password props
 }
 
@@ -17,6 +18,7 @@ export default function FormPasswordField({
     onChange,
     required = false,
     size = 20,
+    field,
     ...passwordProps 
 }: FormPasswordFieldProps) {
     const inputStyle = size ? { width: `${size}ch` } : undefined;
@@ -28,7 +30,7 @@ export default function FormPasswordField({
             <Password
                 inputId={id}
                 value={value}
-                onChange={onChange}
+                onChange={e => onChange(field ?? id, e)}
                 toggleMask
                 required={required}
                 inputStyle={inputStyle}

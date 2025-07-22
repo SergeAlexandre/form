@@ -4,7 +4,8 @@ interface FormBooleanFieldProps {
     id: string;
     label: string;
     checked: boolean;
-    onChange: (e: { value: boolean }) => void;
+    onChange: (field: string, e: { value: boolean }) => void;
+    field?: string;
     [key: string]: any; // Allow forwarding of other InputSwitch props
 }
 
@@ -13,6 +14,7 @@ export default function FormBooleanField({
     label, 
     checked,
     onChange,
+    field,
     ...switchProps 
 }: FormBooleanFieldProps) {
     return (
@@ -23,7 +25,7 @@ export default function FormBooleanField({
             <InputSwitch
                 id={id}
                 checked={checked}
-                onChange={onChange}
+                onChange={e => onChange(field ?? id, e)}
                 {...switchProps}
             />
         </div>

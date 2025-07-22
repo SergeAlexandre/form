@@ -5,6 +5,9 @@ interface FormTextFieldProps {
     label: string;
     required?: boolean;
     size?: number;
+    value: string;
+    field?: string;
+    onChange: (field: string, e: React.ChangeEvent<HTMLInputElement>) => void;
     [key: string]: any; // Allow forwarding of other InputText props
 }
 
@@ -13,6 +16,9 @@ export default function FormTextField({
     label, 
     required = false, 
     size = 20,
+    value,
+    field,
+    onChange,
     ...inputProps 
 }: FormTextFieldProps) {
     return (
@@ -24,6 +30,8 @@ export default function FormTextField({
                 id={id}
                 required={required}
                 size={size}
+                value={value}
+                onChange={e => onChange(field ?? id, e)}
                 {...inputProps}
             />
         </div>

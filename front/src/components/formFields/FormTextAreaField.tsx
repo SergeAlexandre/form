@@ -5,6 +5,9 @@ interface FormTextAreaFieldProps {
   label: string;
   required?: boolean;
   size?: number;
+  value: string;
+  field?: string;
+  onChange: (field: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   [key: string]: any; // Allow forwarding of other InputTextarea props
 }
 
@@ -13,6 +16,9 @@ export default function FormTextAreaField({
   label,
   required = false,
   size = 20,
+  value,
+  field,
+  onChange,
   ...inputProps
 }: FormTextAreaFieldProps) {
   return (
@@ -24,7 +30,8 @@ export default function FormTextAreaField({
         id={id}
         required={required}
         cols={size}
-        style={!size ? { width: '100%' } : undefined}
+        value={value}
+        onChange={e => onChange(field ?? id, e)}
         {...inputProps}
       />
     </div>
