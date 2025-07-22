@@ -95,3 +95,15 @@ On the model of formTextField, create a component FormNumberField which will mut
 On each formField, add an optional tooltip on the label 
 
 Tooltip does not appears. Did label support it ?
+
+Use map to hold state in place of typed object for both PgadminForm and RedisForm. 
+For dot notation field (i.e "commander.host"), use map inside map.
+Preserve all other properties, such as tooltips.
+
+On OK button, display data as json in an alert box
+
+For dot notation field (i.e "commander.host"), use map inside map. This is still not the case
+
+I see two issue in your work:
+- You have redefined handelXxxxChange in each form, instead of using the one from object.ts
+- The initialMap does not use map in map.
