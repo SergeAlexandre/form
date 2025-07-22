@@ -58,7 +58,7 @@ export default function RedisForm({ onCancel }: RedisFormProps) {
             <FormTextAreaField id="usage" label="Usage" value={data.usage ?? ""} onChange={handleTextChange} />
             <Fieldset legend={"Redis"}>
                 <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={data.redis.replicaCount} onChange={handleNumberChange} required/>
-                <FormPasswordField id="redis-password" field="redis.password" label="Password" value={data.redis.password} onChange={handleTextChange} required/>
+                <FormPasswordField id="redis-password" field="redis.password" label="Password" value={data.redis.password} onChange={handleTextChange} required tooltip={"The Redis server password"}/>
             </Fieldset>
             <Fieldset legend={"Commander"}>
                 <FormBooleanField id="commander-enabled" field="commander.enabled" label="Enabled" checked={data.commander.enabled} onChange={handleBooleanChange} />

@@ -8,7 +8,7 @@ export interface RedisStackParams {
     createNamespace: boolean;
     redis: {
         replicaCount: number;
-        password: string;
+        password: string | null;
     }
     commander: {
         enabled: boolean;
