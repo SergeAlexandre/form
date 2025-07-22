@@ -66,5 +66,8 @@ Don't change button type and onClick. Reduce button width
 
 Align the Cancel button on the left of the card and Apply and OK on the right
 
+Setup each card in a dialog and update main page with two button to open them.
 
+Replace Other card by redis one
 
+Card inside Dialog is duplicated. Fix it
