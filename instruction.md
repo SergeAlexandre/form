@@ -1,8 +1,8 @@
 In this front project, add default primereact css on app.css and index.css
 
-Create a Pgadmin component as a Card hosting a form based on the types/pgadmin.ts type
+Create a PgadminForm component as a Card hosting a form based on the types/pgadmin.ts type
 
-type Pgadmin haas been modified. Adjust the form
+type PgadminForm haas been modified. Adjust the form
 
 Remove the placeholder
 
@@ -34,7 +34,7 @@ Center the Card content
 
 And reduce the card width
 
-Instead of one useInput per row, setup a single useSate hosting an object of type Pgadmin (in pgadmin.ts)
+Instead of one useInput per row, setup a single useSate hosting an object of type PgadminForm (in pgadmin.ts)
 
 The required flag is not properly set on InputText
 
@@ -71,3 +71,11 @@ Setup each card in a dialog and update main page with two button to open them.
 Replace Other card by redis one
 
 Card inside Dialog is duplicated. Fix it
+
+For pgadmin remove the Card component by replacing it directly by the Dialog component.
+
+For redisStack remove the Card component by replacing it directly by the Dialog component.
+
+Arrange for the Cancel button of each form close its container Dialog
+
+
