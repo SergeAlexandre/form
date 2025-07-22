@@ -5,10 +5,10 @@ import FormTextField from "./formFields/FormTextField";
 import FormBooleanField from "./formFields/FormBooleanField";
 // import FormPasswordField from "./formFields/FormPasswordField";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import { setNestedValue } from "../utils/object";
+import { setNestedValue, handleTextChange as makeHandleTextChange, handleBooleanChange as makeHandleBooleanChange, handleNumberChange as makeHandleNumberChange } from "../utils/object";
 import { Fieldset } from 'primereact/fieldset';
 import FormPasswordField from "./formFields/FormPasswordField.tsx";
-import FormNumberField from "./formFields/FormNumberField.tsx";
+import FormNumberField from "./formFields/FormNumberField";
 
 interface RedisFormProps {
     onCancel?: () => void;
@@ -33,17 +33,9 @@ const initialRedisStackParams: RedisStackParams = {
 export default function RedisForm({ onCancel }: RedisFormProps) {
     const [data, setData] = useState<RedisStackParams>(initialRedisStackParams);
 
-    const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setData(prev => setNestedValue(prev, field, e.target.value));
-    };
-
-    const handleBooleanChange = (field: string, e: { value: boolean }) => {
-        setData(prev => setNestedValue(prev, field, e.value));
-    };
-
-    const handleNumberChange = (field: string, e: { value: number | null }) => {
-        setData(prev => setNestedValue(prev, field, e.value));
-    };
+    const handleTextChange = makeHandleTextChange(setData);
+    const handleBooleanChange = makeHandleBooleanChange(setData);
+    const handleNumberChange = makeHandleNumberChange(setData);
 
     const handleApply = () => {
         console.log("Apply: Redis form data:", data);
@@ -63,19 +55,15 @@ export default function RedisForm({ onCancel }: RedisFormProps) {
             <FormTextField id="name" label="Name" value={data.name} onChange={handleTextChange} required />
             <FormTextField id="namespace" label="Namespace" value={data.namespace} onChange={handleTextChange} required />
             <FormBooleanField id="createNamespace" label="Create namespace" checked={data.createNamespace} onChange={handleBooleanChange} />
-            <FormTextAreaField id="usage" label="Usage" value={data.usage ?? ""} onChange={handleTextChange} />
-
             <Fieldset legend={"Redis"}>
                 <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={data.redis.replicaCount} onChange={handleNumberChange} required/>
                 <FormPasswordField id="redis-password" field="redis.password" label="Password" value={data.redis.password} onChange={handleTextChange} required/>
             </Fieldset>
-
-
+            <FormTextAreaField id="usage" label="Usage" value={data.usage ?? ""} onChange={handleTextChange} />
             <Fieldset legend={"Commander"}>
                 <FormBooleanField id="commander-enabled" field="commander.enabled" label="Enabled" checked={data.commander.enabled} onChange={handleBooleanChange} />
                 <FormTextField id="host" field="commander.host" label="Host" value={data.commander.host} onChange={handleTextChange} required />
                 <FormBooleanField id="tls" field="commander.tls" label="Enable TLS" checked={data.commander.tls} onChange={handleBooleanChange} />
-
             </Fieldset>
             <div className="form-btn-row">
                 <div>

@@ -5,7 +5,7 @@ import FormTextField from "./formFields/FormTextField";
 import FormBooleanField from "./formFields/FormBooleanField";
 import FormPasswordField from "./formFields/FormPasswordField";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import { setNestedValue } from "../utils/object";
+import { setNestedValue, handleTextChange as makeHandleTextChange, handleBooleanChange as makeHandleBooleanChange, handleNumberChange as makeHandleNumberChange } from "../utils/object";
 
 interface PgadminFormProps {
     onCancel?: () => void;
@@ -25,17 +25,9 @@ const initialPgadmin: PgadminType = {
 export default function PgadminForm({ onCancel }: PgadminFormProps) {
     const [data, setData] = useState<PgadminType>(initialPgadmin);
 
-    const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setData(prev => setNestedValue(prev, field, e.target.value));
-    };
-
-    const handleBooleanChange = (field: string, e: { value: boolean }) => {
-        setData(prev => setNestedValue(prev, field, e.value));
-    };
-
-    const handleNumberChange = (field: string, e: { value: number | null }) => {
-        setData(prev => setNestedValue(prev, field, e.value));
-    };
+    const handleTextChange = makeHandleTextChange(setData);
+    const handleBooleanChange = makeHandleBooleanChange(setData);
+    const handleNumberChange = makeHandleNumberChange(setData);
 
     const handleApply = () => {
         console.log("Apply: Pgadmin form data:", data);
