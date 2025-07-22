@@ -5,7 +5,7 @@ import FormTextField from "./formFields/FormTextField";
 import FormBooleanField from "./formFields/FormBooleanField";
 import FormPasswordField from "./formFields/FormPasswordField";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import { setNestedValue, handleTextChange as makeHandleTextChange, handleBooleanChange as makeHandleBooleanChange, handleNumberChange as makeHandleNumberChange } from "../utils/object";
+import { handleTextChange as makeHandleTextChange, handleBooleanChange as makeHandleBooleanChange } from "../utils/object";
 
 interface PgadminFormProps {
     onCancel?: () => void;
@@ -27,7 +27,6 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
 
     const handleTextChange = makeHandleTextChange(setData);
     const handleBooleanChange = makeHandleBooleanChange(setData);
-    const handleNumberChange = makeHandleNumberChange(setData);
 
     const handleApply = () => {
         console.log("Apply: Pgadmin form data:", data);
