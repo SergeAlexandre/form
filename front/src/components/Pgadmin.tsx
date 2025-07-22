@@ -7,19 +7,23 @@ import FormBooleanField from "./FormBooleanField";
 import FormPasswordField from "./FormPasswordField";
 import FormTextAreaField from "./FormTextAreaField";
 
-// @ts-ignore
+
 const initialPgadmin: PgadminType = {
     name: "pgadmin",
+    namespace: "",
     createNamespace: false,
     host: "pgadmin",
     tls: true,
     user: "admin",
+    password: "",
+    usage: "",
 };
 
 export default function Pgadmin() {
     const [data, setData] = useState<PgadminType>(initialPgadmin);
 
     const handleChange = (field: keyof PgadminType) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        console.log(e.target.value);
         setData(prev => ({ ...prev, [field]: e.target.value }));
     };
 
