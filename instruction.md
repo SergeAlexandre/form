@@ -78,4 +78,6 @@ For redisStack remove the Card component by replacing it directly by the Dialog 
 
 Arrange for the Cancel button of each form close its container Dialog
 
+Rename handleChange to handleTextChange
 
+Modify formFields/FormTextField and associated  to be able to set inner field like 'commander.host" or "commander.server.host"
