@@ -9,6 +9,7 @@ interface FormNumberFieldProps {
     required?: boolean;
     size?: number;
     maxFractionDigits?: number;
+    tooltip?: string;
     [key: string]: any; // Allow forwarding of other InputNumber props
 }
 
@@ -19,14 +20,18 @@ export default function FormNumberField({
     onChange,
     field,
     required = false,
-    size = 5,
+    size = 20,
     maxFractionDigits = 0,
+    tooltip,
     ...inputProps
 }: FormNumberFieldProps) {
     return (
         <div className="field">
-            <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {required && "*"} {label}:
+            <label
+                htmlFor={id}
+                className="block text-sm font-medium mb-2"
+            >
+                {label} {required && "*"}
             </label>
             <InputNumber
                 id={id}
@@ -36,6 +41,7 @@ export default function FormNumberField({
                 inputClassName="w-full"
                 required={required}
                 size={size}
+                {...(tooltip ? { tooltip } : {})}
                 {...inputProps}
             />
         </div>

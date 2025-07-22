@@ -8,6 +8,7 @@ interface FormPasswordFieldProps {
     required?: boolean;
     size?: number;
     field?: string;
+    tooltip?: string;
     [key: string]: any; // Allow forwarding of other Password props
 }
 
@@ -19,13 +20,17 @@ export default function FormPasswordField({
     required = false,
     size = 20,
     field,
+    tooltip,
     ...passwordProps 
 }: FormPasswordFieldProps) {
     const inputStyle = size ? { width: `${size}ch` } : undefined;
     return (
         <div className="field">
-            <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {required && "*"} {label}:
+            <label
+                htmlFor={id}
+                className="block text-sm font-medium mb-2"
+            >
+                {label} {required && "*"}
             </label>
             <Password
                 inputId={id}
@@ -34,6 +39,7 @@ export default function FormPasswordField({
                 toggleMask
                 required={required}
                 inputStyle={inputStyle}
+                {...(tooltip ? { tooltip } : {})}
                 {...passwordProps}
             />
         </div>

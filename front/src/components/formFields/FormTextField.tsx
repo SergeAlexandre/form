@@ -3,28 +3,33 @@ import { InputText } from "primereact/inputtext";
 interface FormTextFieldProps {
     id: string;
     label: string;
+    value: string;
+    onChange: (field: string, e: React.ChangeEvent<HTMLInputElement>) => void;
+    field?: string;
     required?: boolean;
     size?: number;
-    value: string;
-    field?: string;
-    onChange: (field: string, e: React.ChangeEvent<HTMLInputElement>) => void;
+    tooltip?: string;
     [key: string]: any; // Allow forwarding of other InputText props
 }
 
 export default function FormTextField({ 
     id, 
     label, 
+    value,
+    onChange,
+    field,
     required = false, 
     size = 20,
-    value,
-    field,
-    onChange,
+    tooltip,
     ...inputProps 
 }: FormTextFieldProps) {
     return (
         <div className="field">
-            <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {required && "*"} {label}:
+            <label
+                htmlFor={id}
+                className="block text-sm font-medium mb-2"
+            >
+                {label} {required && "*"}
             </label>
             <InputText
                 id={id}
@@ -32,6 +37,7 @@ export default function FormTextField({
                 size={size}
                 value={value}
                 onChange={e => onChange(field ?? id, e)}
+                {...(tooltip ? { 'tooltip': tooltip } : {})}
                 {...inputProps}
             />
         </div>

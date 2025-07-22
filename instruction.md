@@ -92,3 +92,6 @@ setNestedValue function is duplicated
 
 On the model of formTextField, create a component FormNumberField which will mutualize label and InputNumber. Expose the maxFractionDigits property with a default of 0
 
+On each formField, add an optional tooltip on the label 
+
+Tooltip does not appears. Did label support it ?
