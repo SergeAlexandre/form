@@ -16,7 +16,7 @@ export default function FormTextAreaField({
   id,
   label,
   required = false,
-  size = 20,
+  size = 30,
   value,
   field,
   tooltip,

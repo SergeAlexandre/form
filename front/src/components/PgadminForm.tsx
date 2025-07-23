@@ -30,24 +30,20 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
     }
 
     const validate = (d: object) => {
-        const errs = {}
-        const name: string = d["name"] as string;
+        let errs = {}
+        const name: string = getNestedValue(d, "name");
         if (isStrEmpty(name)) {
-            errs["name"] = "This field is required";
+            errs = setNestedValue(errs, "name", "This field is required");
         } else {
-            if (name.length > 10) {
-                errs["name"] = "Name is too long";
+            if (name.length > 20) {
+                errs = setNestedValue(errs, "name", "This name is longer than 20 characters long");
             }
         }
-        if (isStrEmpty(d["namespace"])) {
-            errs["namespace"] = "This field is required";
+        if (isStrEmpty(getNestedValue(d, "namespace"))) {
+            errs = setNestedValue(errs, "namespace", "This field is required");
         }
-        // if (isStrEmpty(d["password"] as string)) {
-        //     errs.set("password", "This field is required")
-        // }
         return errs
     }
-
     const getFieldError = (field: string): string | null => {
         const e: string = getNestedValue(errors, field);
         console.log("getFieldError("+field+")", e)

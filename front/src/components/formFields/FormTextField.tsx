@@ -43,7 +43,12 @@ export default function FormTextField({
             />
             {error && (
                 <div className="form-error-popup">
-                    <small>{error}</small>
+                    <small>
+                        <span style={{'font-size': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+                        {/*<div style={{float: 'right'}}>{error}</div>*/}
+                        {/*<div style={{float: 'left'}}><span style={{'font-size': '0.9rem'}} className="pi pi-angle-up"></span></div>*/}
+                        {/*<div style={{float: 'right'}}>{error}</div>*/}
+                    </small>
                 </div>
             )}
         </div>
