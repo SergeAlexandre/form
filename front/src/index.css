@@ -94,6 +94,23 @@ label {
   margin-bottom: 0 !important;
 }
 
+.form-error-popup {
+  /*color: #b00020;*/
+  /*background: #fff0f0;*/
+  color: #fff0f0;
+  background: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 4px;
+  margin-top: 0.2em;
+  padding: 0.2em 0.5em;
+  font-size: 0.95em;
+  position: absolute;
+  left: 15rem;
+  top: 1.4rem;
+  z-index: 10;
+  box-shadow: 0 2px 8px 0 rgba(176,0,32,0.08);
+}
+
 @media (max-width: 600px) {
   .card, .p-card {
     padding: 1.2rem 0.5rem;

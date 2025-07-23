@@ -9,29 +9,26 @@ interface FormTextFieldProps {
     required?: boolean;
     size?: number;
     tooltip?: string;
-    getFieldError?: (field: string) => string | void;
-    [key: string]: any; // Allow forwarding of other InputText props
+    getFieldError?: (field: string) => string | undefined;
+    [key: string]: any;
 }
 
-export default function FormTextField({ 
-    id, 
-    label, 
+export default function FormTextField({
+    id,
+    label,
     value,
     onChange,
     field,
-    required = false, 
+    required = false,
     size = 20,
     tooltip,
-    getFieldError = (field: string) => {},
-    ...inputProps 
+    getFieldError,
+    ...inputProps
 }: FormTextFieldProps) {
-    const isError: boolean = getFieldError(field ?? id) !== undefined;
+    const error = getFieldError ? getFieldError(field ?? id) : undefined;
     return (
-        <div className="field">
-            <label
-                htmlFor={id}
-                className="block text-sm font-medium mb-2"
-            >
+        <div className="field" style={{ position: 'relative' }}>
+            <label htmlFor={id} className="block text-sm font-medium mb-2">
                 {label} {required && "*"}
             </label>
             <InputText
@@ -40,11 +37,15 @@ export default function FormTextField({
                 size={size}
                 value={value}
                 onChange={e => onChange(field ?? id, e)}
-                invalid={isError}
-                {...(tooltip ? { 'tooltip': tooltip } : {})}
+                tooltip={tooltip}
+                className={error ? "p-invalid" : ""}
                 {...inputProps}
             />
-            {isError && <div><small>{getFieldError(field ?? id)}</small></div>}
+            {error && (
+                <div className="form-error-popup">
+                    <small>{error}</small>
+                </div>
+            )}
         </div>
     );
 } 
