@@ -3,7 +3,7 @@ import { useState } from "react";
 import FormTextField from "./formFields/FormTextField";
 import FormBooleanField from "./formFields/FormBooleanField";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import { getMapValue, mapToObject, handleTextChange as makeHandleTextChange, handleBooleanChange as makeHandleBooleanChange, handleNumberChange as makeHandleNumberChange } from "../utils/object";
+import { getNestedValue, setNestedValue } from "../utils/object";
 import { Fieldset } from 'primereact/fieldset';
 import FormPasswordField from "./formFields/FormPasswordField.tsx";
 import FormNumberField from "./formFields/FormNumberField";
@@ -12,27 +12,36 @@ interface RedisFormProps {
     onCancel?: () => void;
 }
 
-const initialMap = new Map<string, any>();
-initialMap.set("name", "redis-stack");
-initialMap.set("createNamespace", false);
-initialMap.set("namespace", "");
-initialMap.set("usage", null);
-const redisMap = new Map<string, any>();
-redisMap.set("replicaCount", 1);
-redisMap.set("password", "");
-initialMap.set("redis", redisMap);
-const commanderMap = new Map<string, any>();
-commanderMap.set("enabled", true);
-commanderMap.set("host", "");
-commanderMap.set("tls", true);
-initialMap.set("commander", commanderMap);
+const initialObj = {
+    name: "redis-stack",
+    createNamespace: false,
+    namespace: "",
+    usage: null,
+    redis: {
+        replicaCount: 1,
+        password: ""
+    },
+    commander: {
+        enabled: true,
+        host: "",
+        tls: true
+    }
+};
 
 export default function RedisForm({ onCancel }: RedisFormProps) {
-    const [data, setData] = useState<Map<string, any>>(initialMap);
+    const [data, setData] = useState<any>(initialObj);
 
-    const handleTextChange = makeHandleTextChange(setData);
-    const handleBooleanChange = makeHandleBooleanChange(setData);
-    const handleNumberChange = makeHandleNumberChange(setData);
+    const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setData((prev: any) => setNestedValue(prev, field, e.target.value));
+    };
+
+    const handleBooleanChange = (field: string, e: { value: boolean }) => {
+        setData((prev: any) => setNestedValue(prev, field, e.value));
+    };
+
+    const handleNumberChange = (field: string, e: { value: number | null }) => {
+        setData((prev: any) => setNestedValue(prev, field, e.value));
+    };
 
     const handleApply = () => {
         console.log("Apply: Redis form data:", data);
@@ -40,7 +49,7 @@ export default function RedisForm({ onCancel }: RedisFormProps) {
     };
 
     const handleOk = () => {
-        alert(JSON.stringify(mapToObject(data), null, 2));
+        alert(JSON.stringify(data, null, 2));
     };
 
     const handleCancel = () => {
@@ -49,18 +58,18 @@ export default function RedisForm({ onCancel }: RedisFormProps) {
 
     return (
         <form className="space-y-4">
-            <FormTextField id="name" label="Name" value={getMapValue(data, "name") ?? ""} onChange={handleTextChange} required />
-            <FormTextField id="namespace" label="Namespace" value={getMapValue(data, "namespace") ?? ""} onChange={handleTextChange} required />
-            <FormBooleanField id="createNamespace" label="Create namespace" checked={!!getMapValue(data, "createNamespace")} onChange={handleBooleanChange} />
-            <FormTextAreaField id="usage" label="Usage" value={getMapValue(data, "usage") ?? ""} onChange={handleTextChange} />
+            <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleTextChange} required />
+            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required />
+            <FormBooleanField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleBooleanChange} />
+            <FormTextAreaField id="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleTextChange} />
             <Fieldset legend={"Redis"}>
-                <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={getMapValue(data, "redis.replicaCount") ?? 0} onChange={handleNumberChange} required/>
-                <FormPasswordField id="redis-password" field="redis.password" label="Password" value={getMapValue(data, "redis.password") ?? ""} onChange={handleTextChange} required tooltip={"The Redis server password"}/>
+                <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={getNestedValue(data, "redis.replicaCount") ?? 0} onChange={handleNumberChange} required/>
+                <FormPasswordField id="redis-password" field="redis.password" label="Password" value={getNestedValue(data, "redis.password") ?? ""} onChange={handleTextChange} required tooltip={"The Redis server password"}/>
             </Fieldset>
             <Fieldset legend={"Commander"}>
-                <FormBooleanField id="commander-enabled" field="commander.enabled" label="Enabled" checked={!!getMapValue(data, "commander.enabled")} onChange={handleBooleanChange} />
-                <FormTextField id="host" field="commander.host" label="Host" value={getMapValue(data, "commander.host") ?? ""} onChange={handleTextChange} required />
-                <FormBooleanField id="tls" field="commander.tls" label="Enable TLS" checked={!!getMapValue(data, "commander.tls")} onChange={handleBooleanChange} />
+                <FormBooleanField id="commander-enabled" field="commander.enabled" label="Enabled" checked={!!getNestedValue(data, "commander.enabled")} onChange={handleBooleanChange} />
+                <FormTextField id="host" field="commander.host" label="Host" value={getNestedValue(data, "commander.host") ?? ""} onChange={handleTextChange} required />
+                <FormBooleanField id="tls" field="commander.tls" label="Enable TLS" checked={!!getNestedValue(data, "commander.tls")} onChange={handleBooleanChange} />
             </Fieldset>
             <div className="form-btn-row">
                 <div>

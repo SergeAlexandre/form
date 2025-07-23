@@ -107,3 +107,7 @@ For dot notation field (i.e "commander.host"), use map inside map. This is still
 I see two issue in your work:
 - You have redefined handelXxxxChange in each form, instead of using the one from object.ts
 - The initialMap does not use map in map.
+
+
+use Object instead of map to handle state in PgadminForm and RedisForm
+

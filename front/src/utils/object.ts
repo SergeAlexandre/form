@@ -11,61 +11,75 @@ export function setNestedValue(obj: any, path: string, value: any) {
     return newObj;
 }
 
-export function handleTextChange(setState: (updater: (prev: any) => any) => void) {
-    return (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setState(prev => setNestedValue(prev, field, e.target.value));
-    };
-}
-
-export function handleBooleanChange(setState: (updater: (prev: any) => any) => void) {
-    return (field: string, e: { value: boolean }) => {
-        setState(prev => setNestedValue(prev, field, e.value));
-    };
-}
-
-export function handleNumberChange(setState: (updater: (prev: any) => any) => void) {
-    return (field: string, e: { value: number | null }) => {
-        setState(prev => setNestedValue(prev, field, e.value));
-    };
-}
-
-export function getMapValue(map: Map<string, any>, path: string): any {
-    const keys = path.split('.');
-    let curr: any = map;
-    for (let i = 0; i < keys.length; i++) {
-        if (!(curr instanceof Map)) return undefined;
-        if (i === keys.length - 1) return curr.get(keys[i]);
-        curr = curr.get(keys[i]);
+export function getNestedValue(obj: any, path: string): any {
+    const keys = path.split(".");
+    let curr = obj;
+    for (const key of keys) {
+        if (curr == null) return undefined;
+        curr = curr[key];
     }
-    return undefined;
+    return curr;
 }
 
-export function setMapValue(map: Map<string, any>, path: string, value: any): Map<string, any> {
-    const keys = path.split('.');
-    const newMap = new Map(map);
-    let curr: any = newMap;
-    for (let i = 0; i < keys.length - 1; i++) {
-        let next = curr.get(keys[i]);
-        if (!(next instanceof Map)) {
-            next = new Map();
-        } else {
-            next = new Map(next);
-        }
-        curr.set(keys[i], next);
-        curr = next;
-    }
-    curr.set(keys[keys.length - 1], value);
-    return newMap;
-}
 
-export function mapToObject(map: Map<string, any>): any {
-    const obj: any = {};
-    for (const [key, value] of map.entries()) {
-        if (value instanceof Map) {
-            obj[key] = mapToObject(value);
-        } else {
-            obj[key] = value;
-        }
-    }
-    return obj;
-} 
+
+//
+// export function handleTextChange(setState: (updater: (prev: any) => any) => void) {
+//     return (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+//         setState(prev => setNestedValue(prev, field, e.target.value));
+//     };
+// }
+//
+// export function handleBooleanChange(setState: (updater: (prev: any) => any) => void) {
+//     return (field: string, e: { value: boolean }) => {
+//         setState(prev => setNestedValue(prev, field, e.value));
+//     };
+// }
+//
+// export function handleNumberChange(setState: (updater: (prev: any) => any) => void) {
+//     return (field: string, e: { value: number | null }) => {
+//         setState(prev => setNestedValue(prev, field, e.value));
+//     };
+// }
+//
+// export function getMapValue(map: Map<string, any>, path: string): any {
+//     const keys = path.split('.');
+//     let curr: any = map;
+//     for (let i = 0; i < keys.length; i++) {
+//         if (!(curr instanceof Map)) return undefined;
+//         if (i === keys.length - 1) return curr.get(keys[i]);
+//         curr = curr.get(keys[i]);
+//     }
+//     return undefined;
+// }
+//
+// export function setMapValue(map: Map<string, any>, path: string, value: any): Map<string, any> {
+//     const keys = path.split('.');
+//     const newMap = new Map(map);
+//     let curr: any = newMap;
+//     for (let i = 0; i < keys.length - 1; i++) {
+//         let next = curr.get(keys[i]);
+//         if (!(next instanceof Map)) {
+//             next = new Map();
+//         } else {
+//             next = new Map(next);
+//         }
+//         curr.set(keys[i], next);
+//         curr = next;
+//     }
+//     curr.set(keys[keys.length - 1], value);
+//     return newMap;
+// }
+//
+// export function mapToObject(map: Map<string, any>): any {
+//     const obj: any = {};
+//     for (const [key, value] of map.entries()) {
+//         if (value instanceof Map) {
+//             obj[key] = mapToObject(value);
+//         } else {
+//             obj[key] = value;
+//         }
+//     }
+//     return obj;
+// }
+
