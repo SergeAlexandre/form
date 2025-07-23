@@ -78,7 +78,7 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
     return (
         <form className="space-y-4">
             <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleTextChange} required tooltip={"This will be the Release name"}/>
-            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
+            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError} tooltip={"Target namespace"}/>
             <FormBooleanField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleBooleanChange} tooltip={"Create namespace if it does not exist"} />
             <FormTextField id="host" label="Host" value={getNestedValue(data, "host") ?? ""} onChange={handleTextChange} required />
             <FormBooleanField id="tls" label="Enable TLS" checked={!!getNestedValue(data, "tls")} onChange={handleBooleanChange} />

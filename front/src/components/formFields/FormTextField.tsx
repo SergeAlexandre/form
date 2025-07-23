@@ -25,6 +25,7 @@ export default function FormTextField({
     getFieldError = (field: string) => {},
     ...inputProps 
 }: FormTextFieldProps) {
+    const isError: boolean = getFieldError(field ?? id) !== undefined;
     return (
         <div className="field">
             <label
@@ -39,11 +40,11 @@ export default function FormTextField({
                 size={size}
                 value={value}
                 onChange={e => onChange(field ?? id, e)}
-                invalid={getFieldError(field ?? id) }
+                invalid={isError}
                 {...(tooltip ? { 'tooltip': tooltip } : {})}
                 {...inputProps}
             />
-            {getFieldError(field ?? id) && <div><small>{getFieldError(field ?? id)}</small></div>}
+            {isError && <div><small>{getFieldError(field ?? id)}</small></div>}
         </div>
     );
 } 

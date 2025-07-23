@@ -26,6 +26,8 @@ export default function FormPasswordField({
     ...passwordProps
 }: FormPasswordFieldProps) {
     const inputStyle = size ? { width: `${size}ch` } : undefined;
+    const isError: boolean = getFieldError(field ?? id) !== undefined;
+
     return (
         <div className="field">
             <label
@@ -41,11 +43,11 @@ export default function FormPasswordField({
                 toggleMask
                 required={required}
                 inputStyle={inputStyle}
-                invalid={getFieldError(field ?? id) }
+                invalid={isError}
                 {...(tooltip ? { tooltip } : {})}
                 {...passwordProps}
             />
-            {getFieldError(field ?? id) && <div><small className="p-error">{getFieldError(field ?? id)}</small></div>}
+            {isError && <div><small className="p-error">{getFieldError(field ?? id)}</small></div>}
         </div>
     );
 } 
