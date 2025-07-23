@@ -23,27 +23,24 @@ const initialObj = {
 
 export default function PgadminForm({ onCancel }: PgadminFormProps) {
     const [data, setData] = useState<object>(initialObj);
-    const [ errors, setErrors] = useState(new Map())
+    const [ errors, setErrors] = useState<object>({})
 
-    const isStrEmpty = (str: string) => {
+    const isStrEmpty = (str: string | null) => {
         return (!str || str.trim().length === 0)
     }
 
     const validate = (d: object) => {
-        const errs = new Map()
+        const errs = {}
         const name: string = d["name"] as string;
         if (isStrEmpty(name)) {
-            errs.set("name", "This field is required")
+            errs["name"] = "This field is required";
         } else {
             if (name.length > 10) {
-                errs.set("name", "Name is too long")
+                errs["name"] = "Name is too long";
             }
         }
-        if (isStrEmpty(d["namespace"] as string)) {
-            errs.set("namespace", "This field is required")
-        }
-        if (isStrEmpty(d["namespace"] as string)) {
-            errs.set("namespace", "This field is required")
+        if (isStrEmpty(d["namespace"])) {
+            errs["namespace"] = "This field is required";
         }
         // if (isStrEmpty(d["password"] as string)) {
         //     errs.set("password", "This field is required")
@@ -51,8 +48,8 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
         return errs
     }
 
-    const getFieldError = (field: string): string => {
-        const e: string = errors.get(field)
+    const getFieldError = (field: string): string | null => {
+        const e: string = getNestedValue(errors, field);
         console.log("getFieldError("+field+")", e)
         return e
     }
