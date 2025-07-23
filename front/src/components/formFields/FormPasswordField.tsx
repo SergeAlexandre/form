@@ -9,6 +9,7 @@ interface FormPasswordFieldProps {
     size?: number;
     field?: string;
     tooltip?: string;
+    getFieldError?: (field: string) => string | void;
     [key: string]: any; // Allow forwarding of other Password props
 }
 
@@ -21,7 +22,8 @@ export default function FormPasswordField({
     size = 20,
     field,
     tooltip,
-    ...passwordProps 
+    getFieldError = (field: string) => {},
+    ...passwordProps
 }: FormPasswordFieldProps) {
     const inputStyle = size ? { width: `${size}ch` } : undefined;
     return (
@@ -39,9 +41,11 @@ export default function FormPasswordField({
                 toggleMask
                 required={required}
                 inputStyle={inputStyle}
+                invalid={getFieldError(field ?? id) }
                 {...(tooltip ? { tooltip } : {})}
                 {...passwordProps}
             />
+            {getFieldError(field ?? id) && <div><small className="p-error">{getFieldError(field ?? id)}</small></div>}
         </div>
     );
 } 

@@ -15,13 +15,13 @@ function App() {
     <PrimeReactProvider>
       <Tooltip target="[data-pr-tooltip]" />
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginTop: 40 }}>
-        <Button label="Open PgadminForm" onClick={() => setShowPgadmin(true)} style={{ width: 180 }} />
-        <Button label="Open Redis" onClick={() => setShowOther(true)} style={{ width: 180 }} />
+        <Button label="New Pgadmin release" onClick={() => setShowPgadmin(true)} style={{ width: 180 }} />
+        <Button label="New Redis release" onClick={() => setShowOther(true)} style={{ width: 180 }} />
       </div>
-      <Dialog header="PgAdmin" visible={showPgadmin} style={{ width: 'auto' }} onHide={() => setShowPgadmin(false)} draggable={false} resizable={false} modal>
+      <Dialog header="New Pgadmin release" visible={showPgadmin} style={{ width: 'auto' }} onHide={() => setShowPgadmin(false)} draggable={false} resizable={false} modal>
         <PgadminForm onCancel={() => setShowPgadmin(false)} />
       </Dialog>
-      <Dialog header="Redis" visible={showOther} style={{ width: 'auto' }} onHide={() => setShowOther(false)} draggable={false} resizable={false} modal>
+      <Dialog header="New Redis release" visible={showOther} style={{ width: 'auto' }} onHide={() => setShowOther(false)} draggable={false} resizable={false} modal>
         <RedisForm onCancel={() => setShowOther(false)} />
       </Dialog>
     </PrimeReactProvider>

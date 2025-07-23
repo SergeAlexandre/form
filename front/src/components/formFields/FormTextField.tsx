@@ -9,6 +9,7 @@ interface FormTextFieldProps {
     required?: boolean;
     size?: number;
     tooltip?: string;
+    getFieldError?: (field: string) => string | void;
     [key: string]: any; // Allow forwarding of other InputText props
 }
 
@@ -21,6 +22,7 @@ export default function FormTextField({
     required = false, 
     size = 20,
     tooltip,
+    getFieldError = (field: string) => {},
     ...inputProps 
 }: FormTextFieldProps) {
     return (
@@ -37,9 +39,11 @@ export default function FormTextField({
                 size={size}
                 value={value}
                 onChange={e => onChange(field ?? id, e)}
+                invalid={getFieldError(field ?? id) }
                 {...(tooltip ? { 'tooltip': tooltip } : {})}
                 {...inputProps}
             />
+            {getFieldError(field ?? id) && <div><small>{getFieldError(field ?? id)}</small></div>}
         </div>
     );
 } 

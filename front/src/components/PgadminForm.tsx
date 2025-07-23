@@ -22,17 +22,47 @@ const initialObj = {
 };
 
 export default function PgadminForm({ onCancel }: PgadminFormProps) {
-    const [data, setData] = useState<any>(initialObj);
+    const [data, setData] = useState<object>(initialObj);
+    const [ errors, setErrors] = useState(new Map())
+
+
+    const isStrEmpty = (str: string) => {
+        return (!str || str.trim().length === 0)
+    }
+
+    const validate = (d: object) => {
+        const errs = new Map()
+        if (isStrEmpty(d["namespace"] as string)) {
+            errs.set("namespace", "This field is required")
+        }
+        if (isStrEmpty(d["password"] as string)) {
+            errs.set("password", "This field is required")
+        }
+        return errs
+    }
+
+    const getFieldError = (field: string): string => {
+        const e: string = errors.get(field)
+        console.log("getFieldError("+field+")", e)
+        return e
+    }
 
     const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setErrors(new Map())
         setData((prev: any) => setNestedValue(prev, field, e.target.value));
     };
 
     const handleBooleanChange = (field: string, e: { value: boolean }) => {
+        setErrors(new Map())
         setData((prev: any) => setNestedValue(prev, field, e.value));
     };
 
     const handleApply = () => {
+        const errs = validate(data)
+        setErrors(errs)
+
+        console.log("errors.size=" + errs.size)
+        console.log("errors: ", errs)
         console.log("Apply: Pgadmin form data:", data);
         // Add your form submission logic here
     };
@@ -48,12 +78,12 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
     return (
         <form className="space-y-4">
             <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleTextChange} required tooltip={"This will be the Release name"}/>
-            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required />
+            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
             <FormBooleanField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleBooleanChange} tooltip={"Create namespace if it does not exist"} />
             <FormTextField id="host" label="Host" value={getNestedValue(data, "host") ?? ""} onChange={handleTextChange} required />
             <FormBooleanField id="tls" label="Enable TLS" checked={!!getNestedValue(data, "tls")} onChange={handleBooleanChange} />
             <FormTextField id="user" label="Username" value={getNestedValue(data, "user") ?? ""} onChange={handleTextChange} required />
-            <FormPasswordField id="password" label="Password" value={getNestedValue(data, "password") ?? ""} onChange={handleTextChange} required/>
+            <FormPasswordField id="password" label="Password" value={getNestedValue(data, "password") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
             <FormTextAreaField id="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleTextChange} tooltip={"Provide an HTML snippet, which will be displayed to the user once the Release will be created. May be a Template."}/>
             <div className="form-btn-row">
                 <div>
