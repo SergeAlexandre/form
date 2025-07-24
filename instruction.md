@@ -116,7 +116,7 @@ Code has been modified. Please update your cache
 In FormText field, arrange the message '<div><small>{getFieldError(field ?? id)}</small></div>' to display as an error with a small popup. 
 Note tooltip is already used to provide some user info.
 
-
+Change linter configuration to allow 'any' 
 
 
 
