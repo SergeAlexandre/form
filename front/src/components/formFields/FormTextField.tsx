@@ -10,7 +10,7 @@ interface FormTextFieldProps {
     size?: number;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: any;
+    [key: string]: unknown; // Allow forwarding of other Password props
 }
 
 export default function FormTextField({
@@ -38,16 +38,13 @@ export default function FormTextField({
                 value={value}
                 onChange={e => onChange(field ?? id, e)}
                 tooltip={tooltip}
-                className={error ? "p-invalid" : ""}
+                invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
                 {...inputProps}
             />
-            {error && (
+            {(error !== undefined) && (
                 <div className="form-error-popup">
                     <small>
-                        <span style={{'font-size': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
-                        {/*<div style={{float: 'right'}}>{error}</div>*/}
-                        {/*<div style={{float: 'left'}}><span style={{'font-size': '0.9rem'}} className="pi pi-angle-up"></span></div>*/}
-                        {/*<div style={{float: 'right'}}>{error}</div>*/}
+                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
                     </small>
                 </div>
             )}

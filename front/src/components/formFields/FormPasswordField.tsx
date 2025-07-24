@@ -1,4 +1,4 @@
-import { Password } from "primereact/password";
+import {Password} from "primereact/password";
 
 interface FormPasswordFieldProps {
     id: string;
@@ -9,31 +9,28 @@ interface FormPasswordFieldProps {
     size?: number;
     field?: string;
     tooltip?: string;
-    getFieldError?: (field: string) => string | void;
-    [key: string]: any; // Allow forwarding of other Password props
+    getFieldError?: (field: string) => string | undefined;
+    [key: string]: unknown; // Allow forwarding of other Password props
 }
 
-export default function FormPasswordField({ 
-    id, 
-    label, 
+export default function FormPasswordField({
+    id,
+    label,
     value,
     onChange,
     required = false,
     size = 20,
     field,
     tooltip,
-    getFieldError = (field: string) => {},
+    getFieldError,
     ...passwordProps
 }: FormPasswordFieldProps) {
-    const inputStyle = size ? { width: `${size}ch` } : undefined;
-    const isError: boolean = getFieldError(field ?? id) !== undefined;
+    const inputStyle = size ? {width: `${size}ch`} : undefined;
+    const error = getFieldError ? getFieldError(field ?? id) : undefined;
 
     return (
-        <div className="field">
-            <label
-                htmlFor={id}
-                className="block text-sm font-medium mb-2"
-            >
+        <div className="field" style={{ position: 'relative' }}>
+            <label htmlFor={id} className="block text-sm font-medium mb-2">
                 {label} {required && "*"}
             </label>
             <Password
@@ -43,11 +40,17 @@ export default function FormPasswordField({
                 toggleMask
                 required={required}
                 inputStyle={inputStyle}
-                invalid={isError}
-                {...(tooltip ? { tooltip } : {})}
+                invalid={error !== undefined}
+                {...(tooltip ? {tooltip} : {})}
                 {...passwordProps}
             />
-            {isError && <div><small className="p-error">{getFieldError(field ?? id)}</small></div>}
+            {(error !== undefined) && (
+                <div className="form-error-popup">
+                    <small>
+                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+                    </small>
+                </div>
+            )}
         </div>
     );
 } 

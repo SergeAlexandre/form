@@ -1,3 +1,10 @@
+
+/*
+WARNING: This function does not modify the object in place, but return a new, modified one.
+It should be used:  myObj = setNestedValue(myObj, path, value)
+This is intended fir useState usage, where the setter need a different value to refresh the screen.
+*/
+
 export function setNestedValue(obj: any, path: string, value: any) {
     const keys = path.split(".");
     const lastKey = keys.pop();
@@ -11,7 +18,7 @@ export function setNestedValue(obj: any, path: string, value: any) {
     return newObj;
 }
 
-export function getNestedValue(obj: any, path: string): any {
+export function getNestedValue(obj: any, path: string): any | undefined {
     const keys = path.split(".");
     let curr = obj;
     for (const key of keys) {

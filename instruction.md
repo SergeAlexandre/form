@@ -10,7 +10,7 @@ remove the placeholders for all fields
 
 Create a component FormTextField which will mutualize label and InputText. And use it in our card
 
-Create a component FormBooleanField which will mutualize label and InputSwitch. And use it in our card
+Create a component FormSwitchField which will mutualize label and InputSwitch. And use it in our card
 
 Reformat code to have all fields on a single line
 
@@ -18,7 +18,7 @@ Don't touch result layout. Format the CODE to have all <FormXxxField> on a singl
 
 Create a component FormPasswordField which will mutualize label and InputSwitch. And use it in our card
 
-Set label on the left for FormBooleanField, like other field
+Set label on the left for FormSwitchField, like other field
 
 Could you make the overall aspect prettiest
 

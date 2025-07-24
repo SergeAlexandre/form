@@ -1,7 +1,7 @@
 import {Button} from "primereact/button";
 import {useState} from "react";
 import FormTextField from "./formFields/FormTextField";
-import FormBooleanField from "./formFields/FormBooleanField";
+import FormSwitchField from "./formFields/FormSwitchField.tsx";
 import FormTextAreaField from "./formFields/FormTextAreaField";
 import {getNestedValue, setNestedValue} from "../utils/object";
 import {Fieldset} from 'primereact/fieldset';
@@ -57,10 +57,14 @@ export default function RedisForm({onCancel}: RedisFormProps) {
             console.log("****** commander.host is empty");
             errs = setNestedValue(errs, "commander.host", "This field is required");
         }
+        const replicas = getNestedValue(d, "redis.replicaCount");
+        if (replicas != 1 && replicas != 4) {
+            errs = setNestedValue(errs, "redis.replicaCount", "This value must be 1 or 4");
+        }
         return errs
     }
 
-    const getFieldError = (field: string): string | null => {
+    const getFieldError = (field: string): string | undefined => {
         const e: string = getNestedValue(errors, field);
         console.log("getFieldError(" + field + ")", e)
         return e
@@ -86,7 +90,7 @@ export default function RedisForm({onCancel}: RedisFormProps) {
         const errs = validate(data)
         setErrors(errs)
 
-        console.log("errors.size=" + errs.size)
+        console.log("errors.size=" + Object.keys(errs).length);
         console.log("errors: ", errs)
         console.log("Apply: Redis form data:", data);
         // Add your form submission logic here
@@ -104,17 +108,17 @@ export default function RedisForm({onCancel}: RedisFormProps) {
         <form className="space-y-4">
             <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
             <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
-            <FormBooleanField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleBooleanChange}/>
+            <FormSwitchField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleBooleanChange}/>
             <FormTextAreaField id="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleTextChange}/>
             <Fieldset legend={"Redis"}>
-                <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={getNestedValue(data, "redis.replicaCount") ?? 0} onChange={handleNumberChange} required/>
+                <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={getNestedValue(data, "redis.replicaCount") ?? 0} onChange={handleNumberChange} getFieldError={getFieldError} required/>
                 <FormPasswordField id="redis-password" field="redis.password" label="Password" value={getNestedValue(data, "redis.password") ?? ""} onChange={handleTextChange} required
                                    tooltip={"The Redis server password"} getFieldError={getFieldError}/>
             </Fieldset>
             <Fieldset legend={"Commander"}>
-                <FormBooleanField id="commander-enabled" field="commander.enabled" label="Enabled" checked={!!getNestedValue(data, "commander.enabled")} onChange={handleBooleanChange}/>
-                <FormTextField id="host" field="commander.host" label="Host" value={getNestedValue(data, "commander.host") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError} size={"10"}/>
-                <FormBooleanField id="tls" field="commander.tls" label="Enable TLS" checked={!!getNestedValue(data, "commander.tls")} onChange={handleBooleanChange}/>
+                <FormSwitchField id="commander-enabled" field="commander.enabled" label="Enabled" checked={!!getNestedValue(data, "commander.enabled")} onChange={handleBooleanChange}/>
+                <FormTextField id="commander-host" field="commander.host" label="Host" value={getNestedValue(data, "commander.host") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
+                <FormSwitchField id="commander-tls" field="commander.tls" label="Enable TLS" checked={!!getNestedValue(data, "commander.tls")} onChange={handleBooleanChange}/>
             </Fieldset>
             <div className="form-btn-row">
                 <div>
