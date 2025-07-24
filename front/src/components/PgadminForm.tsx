@@ -67,17 +67,6 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
         setData((prev: any) => setNestedValue(prev, field, e.value));
     };
 
-    //
-    // const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    //     setErrors(new Map())
-    //     setData((prev: any) => setNestedValue(prev, field, e.target.value));
-    // };
-    //
-    // const handleBooleanChange = (field: string, e: { value: boolean }) => {
-    //     setErrors(new Map())
-    //     setData((prev: any) => setNestedValue(prev, field, e.value));
-    // };
-
     const handleApply = () => {
         const errs = validate(data)
         setErrors(errs)
