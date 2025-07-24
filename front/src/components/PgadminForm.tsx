@@ -62,15 +62,21 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
         return e
     }
 
-    const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setErrors(new Map())
-        setData((prev: any) => setNestedValue(prev, field, e.target.value));
-    };
-
-    const handleBooleanChange = (field: string, e: { value: boolean }) => {
+    const handleChange = (field: string, e: { value: number | boolean | string| null }) => {
         setErrors(new Map())
         setData((prev: any) => setNestedValue(prev, field, e.value));
     };
+
+    //
+    // const handleTextChange = (field: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    //     setErrors(new Map())
+    //     setData((prev: any) => setNestedValue(prev, field, e.target.value));
+    // };
+    //
+    // const handleBooleanChange = (field: string, e: { value: boolean }) => {
+    //     setErrors(new Map())
+    //     setData((prev: any) => setNestedValue(prev, field, e.value));
+    // };
 
     const handleApply = () => {
         const errs = validate(data)
@@ -92,14 +98,14 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
 
     return (
         <form className="space-y-4">
-            <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError} tooltip={"This will be the Release name"}/>
-            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError} tooltip={"Target namespace"}/>
-            <FormSwitchField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleBooleanChange} tooltip={"Create namespace if it does not exist"} getFieldError={getFieldError} />
-            <FormTextField id="host" label="Host" value={getNestedValue(data, "host") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
-            <FormSwitchField id="tls" label="Enable TLS" checked={!!getNestedValue(data, "tls")} onChange={handleBooleanChange} getFieldError={getFieldError} />
-            <FormTextField id="user" label="Username" value={getNestedValue(data, "user") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError} />
-            <FormPasswordField id="password" label="Password" value={getNestedValue(data, "password") ?? ""} onChange={handleTextChange} required getFieldError={getFieldError}/>
-            <FormTextAreaField id="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleTextChange} getFieldError={getFieldError}
+            <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleChange} required getFieldError={getFieldError} tooltip={"This will be the Release name"}/>
+            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleChange} required getFieldError={getFieldError} tooltip={"Target namespace"}/>
+            <FormSwitchField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleChange} tooltip={"Create namespace if it does not exist"} getFieldError={getFieldError} />
+            <FormTextField id="host" label="Host" value={getNestedValue(data, "host") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
+            <FormSwitchField id="tls" label="Enable TLS" checked={!!getNestedValue(data, "tls")} onChange={handleChange} getFieldError={getFieldError} />
+            <FormTextField id="user" label="Username" value={getNestedValue(data, "user") ?? ""} onChange={handleChange} required getFieldError={getFieldError} />
+            <FormPasswordField id="password" label="Password" value={getNestedValue(data, "password") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
+            <FormTextAreaField id="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleChange} getFieldError={getFieldError}
                                tooltip={"Provide an HTML snippet, which will be displayed to the user once the Release will be created. May be a Template."}/>
             <div className="form-btn-row">
                 <div>

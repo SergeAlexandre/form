@@ -8,7 +8,8 @@ interface FormTextAreaFieldProps {
     value: string;
     field?: string;
     tooltip?: string;
-    onChange: (field: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+    //onChange: (field: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+    onChange: (field: string, e: any) => void;
     getFieldError?: (field: string) => string | undefined;
     [key: string]: any; // Allow forwarding of other InputTextarea props
 }
@@ -39,7 +40,7 @@ export default function FormTextAreaField({
         required={required}
         cols={size}
         value={value}
-        onChange={e => onChange(field ?? id, e)}
+        onChange={e => onChange(field ?? id, e.target)}
         {...(tooltip ? { tooltip } : {})}
         invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
         {...inputProps}
