@@ -20,10 +20,33 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
         return (!str || str.trim().length === 0)
     }
 
-    const validate = (d: object) => {
-        const errs = {}
+    const buildRequiredError = (data: any, errs: any, fields: any[], path: string): object => {
+        fields.forEach(field => {
+            let myPath = field.name
+            if (path !== "") {
+                myPath = path + "." + field.name
+            }
+            console.log("myPath", myPath)
+            if (field.type === "object") {
+                errs = buildRequiredError(data[field.name], errs, field.fields, myPath)
+            } else {
+                if (field.required) {
+                    const v = getNestedValue(data, myPath)
+                    if (isStrEmpty(v)) {
+                        errs = setNestedValue(errs, myPath, "This field is required")
+                    }
+                }
+            }
+        })
         return errs
     }
+
+    const validate = (d: object) => {
+        const errs = buildRequiredError(d, {}, layout.fields, "")
+        console.log(errs)
+        return errs
+    }
+
     const getFieldError = (field: string): string | undefined => {
         const e: string = getNestedValue(errors, field);
         //console.log("getFieldError("+field+")", e)
