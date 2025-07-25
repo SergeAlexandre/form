@@ -8,7 +8,7 @@ interface FormPasswordFieldProps {
     onChange: (field: string, e: any) => void;
     required?: boolean;
     size?: number;
-    field?: string;
+    field: string;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
     [key: string]: unknown; // Allow forwarding of other Password props
@@ -37,7 +37,7 @@ export default function FormPasswordField({
             <Password
                 inputId={id}
                 value={value}
-                onChange={e => onChange(field ?? id, e.target)}
+                onChange={e => onChange(field, e.target)}
                 toggleMask
                 required={required}
                 inputStyle={inputStyle}

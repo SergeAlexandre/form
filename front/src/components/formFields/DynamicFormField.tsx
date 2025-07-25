@@ -6,6 +6,7 @@ import FormTextAreaField from "./FormTextAreaField.tsx";
 import {Fieldset} from 'primereact/fieldset';
 
 interface DynamicFormFieldProps {
+    parentField: string
     field: any
     data: any
     onChange: (field: string, e: any) => void;
@@ -14,15 +15,21 @@ interface DynamicFormFieldProps {
 }
 
 export default function DynamicFormField({
+    parentField,
     field,
     data,
     onChange,
     getFieldError,
     ...inputProps
 }: DynamicFormFieldProps) {
-    console.log("DynamicFormField for", field)
-    console.log("field.displayType", field.displayType)
-    console.log("field.type", field.type)
+    // console.log("DynamicFormField for", field)
+    // console.log("field.displayType", field.displayType)
+    // console.log("field.type", field.type)
+
+    const isStrEmpty = (str: string | null) => {
+        return (!str || str.trim().length === 0)
+    }
+
     if (field.type === undefined && field.fields !== undefined) {
         field.type = "object"
     }
@@ -54,39 +61,46 @@ export default function DynamicFormField({
     if (field.label == undefined) {
         field.label = field.name
     }
+    //console.log("DynamicFormField1", field.name, parentField)
+    let fieldName = field.name
+    if (!isStrEmpty(parentField)) {
+        fieldName = parentField + "." + field.name;
+    }
+    //console.log("DynamicFormField2", field.name, parentField)
+    const fieldId = fieldName.toString().replace(".", "-")
     switch (field.displayType) {
         case "text": {
             if (field.size == undefined) {
                 field.size = 20
             }
-            return (<FormTextField id={field.name} field={field.name} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
+            return (<FormTextField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
         }
         case "password": {
             if (field.size == undefined) {
                 field.size = 20
             }
-            return (<FormPasswordField id={field.name} field={field.name} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
+            return (<FormPasswordField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
         }
         case "switch": {
-            return (<FormSwitchField id={field.name} label={field.label} checked={!!data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />)
+            return (<FormSwitchField id={fieldId} field={fieldName} label={field.label} checked={!!data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />)
         }
         case "textInteger": {
             if (field.size == undefined) {
                 field.size = 3
             }
-            return (<FormNumberField id={field.name} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
+            return (<FormNumberField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
         }
         case "textArea": {
             if (field.size == undefined) {
                 field.size = 40
             }
-            return (<FormTextAreaField id={field.name} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
+            return (<FormTextAreaField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
         }
         case "fieldSet": {
             return (
                 <Fieldset legend={field.label}>
                     {field.fields.map((field: any, idx: number)  => (
-                        <DynamicFormField key={idx} field={field} data={data} onChange={onChange} getFieldError={getFieldError} />
+                        <DynamicFormField parentField={fieldName} key={idx} field={field} data={data} onChange={onChange} getFieldError={getFieldError} />
                     ))}
                 </Fieldset>
             )

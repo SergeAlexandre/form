@@ -6,7 +6,7 @@ interface FormTextFieldProps {
     value: string;
     //onChange: (field: string, e: React.ChangeEvent<HTMLInputElement>) => void;
     onChange: (field: string, e: any) => void;
-    field?: string;
+    field: string;
     required?: boolean;
     size?: number;
     tooltip?: string;
@@ -26,7 +26,7 @@ export default function FormTextField({
     getFieldError,
     ...inputProps
 }: FormTextFieldProps) {
-    const error = getFieldError ? getFieldError(field ?? id) : undefined;
+    const error = getFieldError ? getFieldError(field) : undefined;
     return (
         <div className="field" style={{ position: 'relative' }}>
             <label htmlFor={id} className="block text-sm font-medium mb-2">
@@ -37,7 +37,7 @@ export default function FormTextField({
                 required={required}
                 size={size}
                 value={value}
-                onChange={e => onChange(field ?? id, e.target)}
+                onChange={e => onChange(field, e.target)}
                 tooltip={tooltip}
                 invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
                 {...inputProps}

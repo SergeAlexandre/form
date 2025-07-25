@@ -36,6 +36,19 @@ function App() {
             - { name: user, type: string, required: true, displayType: text, label: User }
             - { name: password, type: string, required: true, displayType: password, label: Password }
   `
+
+    const ldapCard2 = `
+    fields:
+        - { name: namespace, type: string, required: true, label: Namespace }
+        - name: admin
+          required: true
+          type: object
+          label: Administrator
+          fields:
+            - { name: user, type: string, required: true, displayType: text, label: User, default: admin }
+  `
+
+
     return (
         <PrimeReactProvider>
             <Tooltip target="[data-pr-tooltip]"/>

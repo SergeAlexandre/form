@@ -95,10 +95,10 @@ export default function RedisForm({onCancel}: RedisFormProps) {
 
     return (
         <form className="space-y-4">
-            <FormTextField id="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
-            <FormTextField id="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
-            <FormSwitchField id="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleChange}/>
-            <FormTextAreaField id="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleChange}/>
+            <FormTextField id="name" field="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
+            <FormTextField id="namespace" field="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
+            <FormSwitchField id="createNamespace" field="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleChange}/>
+            <FormTextAreaField id="usage" field="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleChange}/>
             <Fieldset legend={"Redis"}>
                 <FormNumberField id="redis-replica-count" field="redis.replicaCount" label="Replicas" value={getNestedValue(data, "redis.replicaCount") ?? 0} onChange={handleChange} getFieldError={getFieldError} required/>
                 <FormPasswordField id="redis-password" field="redis.password" label="Password" value={getNestedValue(data, "redis.password") ?? ""} onChange={handleChange} required

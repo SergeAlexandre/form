@@ -5,7 +5,7 @@ interface FormBooleanFieldProps {
     label: string;
     checked: boolean;
     onChange: (field: string, e: { value: boolean }) => void;
-    field?: string;
+    field: string;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
     [key: string]: any; // Allow forwarding of other InputSwitch props
@@ -21,7 +21,7 @@ export default function FormSwitchField({
     getFieldError,
     ...switchProps 
 }: FormBooleanFieldProps) {
-    const error = getFieldError ? getFieldError(field ?? id) : undefined;
+    const error = getFieldError ? getFieldError(field) : undefined;
     return (
         <div className="field flex items-center gap-2" style={{ position: 'relative' }}>
             <label
@@ -33,7 +33,7 @@ export default function FormSwitchField({
             <InputSwitch
                 id={id}
                 checked={checked}
-                onChange={e => onChange(field ?? id, e)}
+                onChange={e => onChange(field, e)}
                 {...(tooltip ? { 'tooltip': tooltip } : {})}
                 {...switchProps}
             />

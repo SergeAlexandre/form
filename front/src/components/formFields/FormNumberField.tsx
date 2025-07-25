@@ -5,7 +5,7 @@ interface FormNumberFieldProps {
     label: string;
     value: number | null;
     onChange: (field: string, e: any) => void;
-    field?: string;
+    field: string;
     required?: boolean;
     size?: number;
     maxFractionDigits?: number;
@@ -41,7 +41,7 @@ export default function
             <InputNumber
                 id={id}
                 value={value}
-                onChange={e => onChange(field ?? id, e)}
+                onChange={e => onChange(field, e)}
                 maxFractionDigits={maxFractionDigits}
                 inputClassName="w-full"
                 required={required}

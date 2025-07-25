@@ -13,7 +13,7 @@ interface DynamicFormProps {
 }
 export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) {
     const layout = YAML.parse(formLayout)
-    console.log(layout)
+    //console.log(layout)
 
 
     const isStrEmpty = (str: string | null) => {
@@ -38,8 +38,8 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
     const handleApply = () => {
         const errs = validate(data)
         setErrors(errs)
-        console.log("errors.size=" + Object.keys(errs).length);
-        console.log("errors: ", errs)
+        //console.log("errors.size=" + Object.keys(errs).length);
+        //console.log("errors: ", errs)
     };
 
     const handleOk = () => {
@@ -58,7 +58,7 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
     return (
         <form className="space-y-4">
             {layout.fields.map((field: any, idx: number)  => (
-                <DynamicFormField key={idx} field={field} data={data} onChange={handleChange} getFieldError={getFieldError} />
+                <DynamicFormField key={idx} parentField={""} field={field} data={data} onChange={handleChange} getFieldError={getFieldError} />
             ))}
             <div className="form-btn-row">
                 <div>

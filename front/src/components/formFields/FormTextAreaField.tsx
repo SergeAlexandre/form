@@ -6,7 +6,7 @@ interface FormTextAreaFieldProps {
     required?: boolean;
     size?: number;
     value: string;
-    field?: string;
+    field: string;
     tooltip?: string;
     //onChange: (field: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
     onChange: (field: string, e: any) => void;
@@ -26,7 +26,7 @@ export default function FormTextAreaField({
     getFieldError,
     ...inputProps
 }: FormTextAreaFieldProps) {
-  const error = getFieldError ? getFieldError(field ?? id) : undefined;
+  const error = getFieldError ? getFieldError(field) : undefined;
   return (
     <div className="field" style={{ position: 'relative' }}>
       <label
@@ -40,7 +40,7 @@ export default function FormTextAreaField({
         required={required}
         cols={size}
         value={value}
-        onChange={e => onChange(field ?? id, e.target)}
+        onChange={e => onChange(field, e.target)}
         {...(tooltip ? { tooltip } : {})}
         invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
         {...inputProps}
