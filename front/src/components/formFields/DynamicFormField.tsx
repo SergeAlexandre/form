@@ -1,5 +1,9 @@
 import FormTextField from "./FormTextField.tsx";
+import FormPasswordField from "./FormPasswordField.tsx";
 import FormSwitchField from "./FormSwitchField.tsx";
+import FormNumberField from "./FormNumberField.tsx";
+import FormTextAreaField from "./FormTextAreaField.tsx";
+import {Fieldset} from 'primereact/fieldset';
 
 interface DynamicFormFieldProps {
     field: any
@@ -19,6 +23,9 @@ export default function DynamicFormField({
     console.log("DynamicFormField for", field)
     console.log("field.displayType", field.displayType)
     console.log("field.type", field.type)
+    if (field.type === undefined && field.fields !== undefined) {
+        field.type = "object"
+    }
     if (field.displayType === undefined) {
         switch (field.type) {
             case "string": {
@@ -29,8 +36,16 @@ export default function DynamicFormField({
                 field.displayType = "switch"
                 break
             }
+            case "integer": {
+                field.displayType = "textInteger"
+                break
+            }
+            case "object": {
+                field.displayType = "fieldSet"
+                break
+            }
             default: {
-                const err = "field(" + field.name + "):  No default displayType for typeXXX" + field.type
+                const err = "field(" + field.name + "):  No default displayType for type " + field.type
                 console.log(err)
                 throw new Error(err)
             }
@@ -46,8 +61,35 @@ export default function DynamicFormField({
             }
             return (<FormTextField id={field.name} field={field.name} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
         }
+        case "password": {
+            if (field.size == undefined) {
+                field.size = 20
+            }
+            return (<FormPasswordField id={field.name} field={field.name} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
+        }
         case "switch": {
             return (<FormSwitchField id={field.name} label={field.label} checked={!!data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />)
+        }
+        case "textInteger": {
+            if (field.size == undefined) {
+                field.size = 3
+            }
+            return (<FormNumberField id={field.name} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
+        }
+        case "textArea": {
+            if (field.size == undefined) {
+                field.size = 40
+            }
+            return (<FormTextAreaField id={field.name} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
+        }
+        case "fieldSet": {
+            return (
+                <Fieldset legend={field.label}>
+                    {field.fields.map((field: any, idx: number)  => (
+                        <DynamicFormField key={idx} field={field} data={data} onChange={onChange} getFieldError={getFieldError} />
+                    ))}
+                </Fieldset>
+            )
         }
         default: {
             const err = "field(" + field.name + "):  No implementation for displayType " + field.displayType

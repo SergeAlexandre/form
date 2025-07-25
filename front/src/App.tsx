@@ -18,9 +18,24 @@ function App() {
         - { name: name, type: string, required: true, label: "Release name", tooltip: "This will be the Release name" }
         - { name: namespace, type: string, required: true, label: Namespace }
         - { name: createNamespace, type: boolean, default: true, displayType: switch, label: "Create namespace", tooltip: "Create namespace if it does not exists" }
+        - { name: ldapDomain, type: string, required: true, displayType: text, label: "LDAP Domain" }
+        - { name: replicaCount, type: integer, required: true, default: 2, label: Replicas }
+        - { name: usage, type: string, label: Usage, displayType: textArea, tooltip: "Provide an HTML snippet, which will be displayed to the user once the Release will be created. May be a Template." }
+        - name: admin
+          required: true
+          type: object
+          label: Administrator
+          fields:
+            - { name: user, type: string, required: true, displayType: text, label: User, default: admin }
+            - { name: password, type: string, required: true, displayType: password, label: Password }
+        - name: config
+          required: true
+          type: object
+          label: Configuration
+          fields:
+            - { name: user, type: string, required: true, displayType: text, label: User }
+            - { name: password, type: string, required: true, displayType: password, label: Password }
   `
-
-
     return (
         <PrimeReactProvider>
             <Tooltip target="[data-pr-tooltip]"/>
