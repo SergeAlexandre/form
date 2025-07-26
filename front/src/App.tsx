@@ -22,6 +22,7 @@ function App() {
         - { name: createNamespace, type: boolean, default: true, displayType: switch, label: "Create namespace", tooltip: "Create namespace if it does not exists" }
         - { name: ldapDomain, type: string, required: true, displayType: text, label: "LDAP Domain" }
         - { name: replicaCount, type: integer, required: true, default: 2, label: Replicas }
+        - { name: maxUsers, type: integer, label: maxUsers }
         - { name: usage, type: string, label: Usage, displayType: textArea, tooltip: "Provide an HTML snippet, which will be displayed to the user once the Release will be created. May be a Template." }
         - name: admin
           required: true

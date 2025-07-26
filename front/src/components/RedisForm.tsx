@@ -21,8 +21,8 @@ const initialObj = {
         replicaCount: null,
         password: ""
     },
+    commanderEnabled: false,
     commander: {
-        enabled: true,
         host: "commander",
         tls: true
     }
@@ -104,11 +104,11 @@ export default function RedisForm({onCancel}: RedisFormProps) {
                 <FormPasswordField id="redis-password" field="redis.password" label="Password" value={getNestedValue(data, "redis.password") ?? ""} onChange={handleChange} required
                                    tooltip={"The Redis server password"} getFieldError={getFieldError}/>
             </Fieldset>
-            <Fieldset legend={"Commander"}>
-                <FormSwitchField id="commander-enabled" field="commander.enabled" label="Enabled" checked={!!getNestedValue(data, "commander.enabled")} onChange={handleChange}/>
+            <FormSwitchField id="commander-enabled" field="commanderEnabled" label="Commander enabled" checked={!!getNestedValue(data, "commanderEnabled")} onChange={handleChange}/>
+            {data["commanderEnabled"] && (<Fieldset legend={"Commander"}>
                 <FormTextField id="commander-host" field="commander.host" label="Host" value={getNestedValue(data, "commander.host") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
                 <FormSwitchField id="commander-tls" field="commander.tls" label="Enable TLS" checked={!!getNestedValue(data, "commander.tls")} onChange={handleChange}/>
-            </Fieldset>
+            </Fieldset>)}
             <div className="form-btn-row">
                 <div>
                     <Button type="button" label="Cancel" severity="secondary" onClick={handleCancel} className="px-4 form-btn-wide"/>

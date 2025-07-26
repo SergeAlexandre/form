@@ -54,6 +54,9 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
                 errs = setNestedValue(errs, "createNamespace", "Namespace must be 'myns'");
             }
         }
+        if (getNestedValue(d, "commanderEnabled") && isStrEmpty(getNestedValue(d, "commander.host"))) {
+            errs = setNestedValue(errs, "commander.host", "This field is required");
+        }
         return errs
     }
     const getFieldError = (field: string): string | undefined => {

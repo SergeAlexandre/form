@@ -40,7 +40,7 @@ export default function DynamicForm({ onCancel, layout, initialValue }: DynamicF
                             break;
                         case "number":
                         case "integer":
-                            if (val === undefined) {
+                            if (val === undefined || val === null) {
                                 errs = setNestedValue(errs, myPath, "This field is required")
                             }
                             break;
