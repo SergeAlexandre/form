@@ -7,6 +7,8 @@ import {Tooltip} from 'primereact/tooltip';
 import PgadminForm from "./components/PgadminForm.tsx";
 import RedisForm from "./components/RedisForm";
 import DynamicForm from "./components/DynamicForm.tsx";
+import {buildDefaultData} from "./utils/misc.ts";
+import YAML from "yaml";
 
 function App() {
     const [showPgadmin, setShowPgadmin] = useState(false);
@@ -16,7 +18,7 @@ function App() {
     const ldapCard = `
     fields:
         - { name: name, type: string, required: true, label: "Release name", tooltip: "This will be the Release name" }
-        - { name: namespace, type: string, required: true, label: Namespace }
+        - { name: namespace, type: string, required: true, label: Namespace, default: "default" }
         - { name: createNamespace, type: boolean, default: true, displayType: switch, label: "Create namespace", tooltip: "Create namespace if it does not exists" }
         - { name: ldapDomain, type: string, required: true, displayType: text, label: "LDAP Domain" }
         - { name: replicaCount, type: integer, required: true, default: 2, label: Replicas }
@@ -34,20 +36,12 @@ function App() {
           label: Configuration
           fields:
             - { name: user, type: string, required: true, displayType: text, label: User }
-            - { name: password, type: string, required: true, displayType: password, label: Password }
+            - { name: password, type: string, required: true, displayType: password, label: Password, default: myPassword }
   `
 
-    const ldapCard2 = `
-    fields:
-        - { name: namespace, type: string, required: true, label: Namespace }
-        - name: admin
-          required: true
-          type: object
-          label: Administrator
-          fields:
-            - { name: user, type: string, required: true, displayType: text, label: User, default: admin }
-  `
-
+    const schema = YAML.parse(ldapCard)
+    const initialValue = buildDefaultData(schema.fields, "")
+    console.log(initialValue)
 
     return (
         <PrimeReactProvider>
@@ -65,7 +59,7 @@ function App() {
             </Dialog>
 
             <Dialog header="New LDAP release" visible={showLdap} style={{width: 'auto'}} onHide={() => setShowLdap(false)} draggable={false} resizable={false} modal>
-                <DynamicForm onCancel={() => setShowLdap(false)} formLayout={ldapCard}/>
+                <DynamicForm onCancel={() => setShowLdap(false)} layout={schema} initialValue={initialValue}/>
             </Dialog>
 
         </PrimeReactProvider>

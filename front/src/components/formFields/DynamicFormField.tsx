@@ -4,6 +4,7 @@ import FormSwitchField from "./FormSwitchField.tsx";
 import FormNumberField from "./FormNumberField.tsx";
 import FormTextAreaField from "./FormTextAreaField.tsx";
 import {Fieldset} from 'primereact/fieldset';
+import {getNestedValue} from "../../utils/misc.ts";
 
 interface DynamicFormFieldProps {
     parentField: string
@@ -73,28 +74,28 @@ export default function DynamicFormField({
             if (field.size == undefined) {
                 field.size = 20
             }
-            return (<FormTextField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
+            return (<FormTextField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
         }
         case "password": {
             if (field.size == undefined) {
                 field.size = 20
             }
-            return (<FormPasswordField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
+            return (<FormPasswordField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} required={field.required} size={field.size} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />);
         }
         case "switch": {
-            return (<FormSwitchField id={fieldId} field={fieldName} label={field.label} checked={!!data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />)
+            return (<FormSwitchField id={fieldId} field={fieldName} label={field.label} checked={!!getNestedValue(data, fieldName)} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError}  {...inputProps} />)
         }
         case "textInteger": {
             if (field.size == undefined) {
                 field.size = 3
             }
-            return (<FormNumberField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
+            return (<FormNumberField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
         }
         case "textArea": {
             if (field.size == undefined) {
                 field.size = 40
             }
-            return (<FormTextAreaField id={fieldId} field={fieldName} label={field.label} value={data[field.name]} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
+            return (<FormTextAreaField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
         }
         case "fieldSet": {
             return (

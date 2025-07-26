@@ -1,19 +1,19 @@
 //https://medium.com/@priom7197/introducing-the-dynamic-react-component-builder-ec50c4fc302e
 
 
-import YAML from 'yaml'
 import {useState} from "react";
-import {getNestedValue, setNestedValue} from "../utils/object.ts";
+import {getNestedValue, setNestedValue} from "../utils/misc.ts";
 import DynamicFormField from "./formFields/DynamicFormField.tsx"
 import {Button} from "primereact/button";
 
 interface DynamicFormProps {
     onCancel?: () => void;
-    formLayout: string;
+    layout: any;
+    initialValue: any;
 }
-export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) {
-    const layout = YAML.parse(formLayout)
-    //console.log(layout)
+export default function DynamicForm({ onCancel, layout, initialValue }: DynamicFormProps) {
+    const [data, setData] = useState<object>(initialValue);
+    const [ errors, setErrors] = useState<object>({})
 
 
     const isStrEmpty = (str: string | null) => {
@@ -26,9 +26,9 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
             if (path !== "") {
                 myPath = path + "." + field.name
             }
-            console.log("myPath", myPath)
+            //console.log("myPath", myPath)
             if (field.type === "object") {
-                errs = buildRequiredError(data[field.name], errs, field.fields, myPath)
+                errs = buildRequiredError(data, errs, field.fields, myPath)
             } else {
                 if (field.required) {
                     const val = getNestedValue(data, myPath)
@@ -61,13 +61,13 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
 
     const validate = (d: object) => {
         const errs = buildRequiredError(d, {}, layout.fields, "")
-        console.log(errs)
+        console.log("ERRORS", errs)
         return errs
     }
 
     const getFieldError = (field: string): string | undefined => {
         const e: string = getNestedValue(errors, field);
-        //console.log("getFieldError("+field+")", e)
+        console.log("getFieldError("+field+")", e)
         return e
     }
 
@@ -91,10 +91,6 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
         if (onCancel) onCancel();
     };
 
-    const initialObj: object = {} // TODO: fullfil with default
-
-    const [data, setData] = useState<object>(initialObj);
-    const [ errors, setErrors] = useState<object>({})
 
     return (
         <form className="space-y-4">

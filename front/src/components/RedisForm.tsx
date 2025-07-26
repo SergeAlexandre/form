@@ -3,7 +3,7 @@ import {useState} from "react";
 import FormTextField from "./formFields/FormTextField";
 import FormSwitchField from "./formFields/FormSwitchField.tsx";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import {getNestedValue, setNestedValue} from "../utils/object";
+import {getNestedValue, setNestedValue} from "../utils/misc.ts";
 import {Fieldset} from 'primereact/fieldset';
 import FormPasswordField from "./formFields/FormPasswordField.tsx";
 import FormNumberField from "./formFields/FormNumberField";
@@ -18,12 +18,12 @@ const initialObj = {
     namespace: "",
     usage: null,
     redis: {
-        replicaCount: 1,
+        replicaCount: null,
         password: ""
     },
     commander: {
         enabled: true,
-        host: "",
+        host: "commander",
         tls: true
     }
 };
@@ -54,7 +54,7 @@ export default function RedisForm({onCancel}: RedisFormProps) {
         //     errs.set("password", "This field is required")
         // }
         if (isStrEmpty(getNestedValue(d, "commander.host"))) {
-            console.log("****** commander.host is empty");
+            //console.log("****** commander.host is empty");
             errs = setNestedValue(errs, "commander.host", "This field is required");
         }
         const replicas = getNestedValue(d, "redis.replicaCount");
@@ -66,7 +66,7 @@ export default function RedisForm({onCancel}: RedisFormProps) {
 
     const getFieldError = (field: string): string | undefined => {
         const e: string = getNestedValue(errors, field);
-        console.log("getFieldError(" + field + ")", e)
+        //console.log("getFieldError(" + field + ")", e)
         return e
     }
 
@@ -79,9 +79,9 @@ export default function RedisForm({onCancel}: RedisFormProps) {
         const errs = validate(data)
         setErrors(errs)
 
-        console.log("errors.size=" + Object.keys(errs).length);
-        console.log("errors: ", errs)
-        console.log("Apply: Redis form data:", data);
+        // console.log("errors.size=" + Object.keys(errs).length);
+        // console.log("errors: ", errs)
+        // console.log("Apply: Redis form data:", data);
         // Add your form submission logic here
     };
 

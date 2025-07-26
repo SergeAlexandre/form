@@ -29,6 +29,29 @@ export function getNestedValue(obj: any, path: string): any | undefined {
 }
 
 
+export function buildDefaultData(fields: any[], path: string) : object {
+    let myData: object = {}
+    fields.forEach((field) => {
+        let myPath = field.name
+        if (path !== "") {
+            myPath = path + "." + field.name
+        }
+        //console.log("myPath", myPath)
+        switch(field.type) {
+            case "object":
+                myData = setNestedValue(myData, myPath, buildDefaultData(field.fields, path))
+                break;
+            default: {
+                if (field.default !== undefined) {
+                    myData = setNestedValue(myData, myPath, field.default)
+                }
+                break;
+            }
+        }
+    })
+    return myData
+}
+
 
 //
 // export function handleTextChange(setState: (updater: (prev: any) => any) => void) {

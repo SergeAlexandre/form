@@ -105,7 +105,7 @@ On OK button, display data as json in an alert box
 For dot notation field (i.e "commander.host"), use map inside map. This is still not the case
 
 I see two issue in your work:
-- You have redefined handelXxxxChange in each form, instead of using the one from object.ts
+- You have redefined handelXxxxChange in each form, instead of using the one from misc.ts
 - The initialMap does not use map in map.
 
 

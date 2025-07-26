@@ -4,7 +4,7 @@ import FormTextField from "./formFields/FormTextField";
 import FormSwitchField from "./formFields/FormSwitchField.tsx";
 import FormPasswordField from "./formFields/FormPasswordField";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import { getNestedValue, setNestedValue} from "../utils/object";
+import { getNestedValue, setNestedValue} from "../utils/misc.ts";
 
 interface PgadminFormProps {
     onCancel?: () => void;
@@ -58,7 +58,7 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
     }
     const getFieldError = (field: string): string | undefined => {
         const e: string = getNestedValue(errors, field);
-        console.log("getFieldError("+field+")", e)
+        //console.log("getFieldError("+field+")", e)
         return e
     }
 
@@ -71,9 +71,9 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
         const errs = validate(data)
         setErrors(errs)
 
-        console.log("errors.size=" + Object.keys(errs).length);
-        console.log("errors: ", errs)
-        console.log("Apply: Pgadmin form data:", data);
+        //console.log("errors.size=" + Object.keys(errs).length);
+        //console.log("errors: ", errs)
+        //console.log("Apply: Pgadmin form data:", data);
         // Add your form submission logic here
     };
 
