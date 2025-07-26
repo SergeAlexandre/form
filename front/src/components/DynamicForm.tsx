@@ -31,9 +31,27 @@ export default function DynamicForm({ onCancel, formLayout }: DynamicFormProps) 
                 errs = buildRequiredError(data[field.name], errs, field.fields, myPath)
             } else {
                 if (field.required) {
-                    const v = getNestedValue(data, myPath)
-                    if (isStrEmpty(v)) {
-                        errs = setNestedValue(errs, myPath, "This field is required")
+                    const val = getNestedValue(data, myPath)
+                    switch (field.type) {
+                        case "string":
+                            if (isStrEmpty(val)) {
+                                errs = setNestedValue(errs, myPath, "This field is required")
+                            }
+                            break;
+                        case "number":
+                        case "integer":
+                            if (val === undefined) {
+                                errs = setNestedValue(errs, myPath, "This field is required")
+                            }
+                            break;
+                        case "boolean":
+                            // Irrelevant
+                            break;
+                        default: {
+                            const err = "field(" + myPath + "): Np handling of required for type " + field.type
+                            console.log(err)
+                            throw new Error(err)
+                        }
                     }
                 }
             }

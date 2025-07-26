@@ -11,4 +11,29 @@ npm run dev
 
 ```
 
+# Schema types
 
+- string
+- boolean
+- integer
+- number
+
+- fields
+- arrays
+
+
+# Validation
+
+validation:
+  regex:
+  CEL:
+  errorMessage:
+
+condition: <CEL expr>
+
+
+
+TODO:
+- Default value
+- CEL
+- Arrays type
