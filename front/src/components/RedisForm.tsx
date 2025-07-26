@@ -7,6 +7,9 @@ import {getNestedValue, setNestedValue} from "../utils/misc.ts";
 import {Fieldset} from 'primereact/fieldset';
 import FormPasswordField from "./formFields/FormPasswordField.tsx";
 import FormNumberField from "./formFields/FormNumberField";
+import { evaluate } from '@marcbachmann/cel-js'
+
+
 
 interface RedisFormProps {
     onCancel?: () => void;
@@ -32,7 +35,7 @@ export default function RedisForm({onCancel}: RedisFormProps) {
     const [data, setData] = useState<any>(initialObj);
     const [errors, setErrors] = useState<object>({})
 
-    const isStrEmpty = (str: string) => {
+    const isStrEmpty = (str: string | null) => {
         return (!str || str.trim().length === 0)
     }
 
@@ -93,10 +96,17 @@ export default function RedisForm({onCancel}: RedisFormProps) {
         if (onCancel) onCancel();
     };
 
+    const evaluateCondition = (condition: string | null, data: object): boolean => {
+        if (isStrEmpty(condition)) {
+            return true
+        }
+        return evaluate(condition, data);
+    }
+
     return (
         <form className="space-y-4">
-            <FormTextField id="name" field="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
-            <FormTextField id="namespace" field="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
+            {evaluateCondition("", data) && (<FormTextField id="name" field="name" label="Name" value={getNestedValue(data, "name") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>)}
+            {evaluateCondition(null, data) && (<FormTextField id="namespace" field="namespace" label="Namespace" value={getNestedValue(data, "namespace") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>)}
             <FormSwitchField id="createNamespace" field="createNamespace" label="Create namespace" checked={!!getNestedValue(data, "createNamespace")} onChange={handleChange}/>
             <FormTextAreaField id="usage" field="usage" label="Usage" value={getNestedValue(data, "usage") ?? ""} onChange={handleChange}/>
             <Fieldset legend={"Redis"}>
@@ -105,7 +115,7 @@ export default function RedisForm({onCancel}: RedisFormProps) {
                                    tooltip={"The Redis server password"} getFieldError={getFieldError}/>
             </Fieldset>
             <FormSwitchField id="commander-enabled" field="commanderEnabled" label="Commander enabled" checked={!!getNestedValue(data, "commanderEnabled")} onChange={handleChange}/>
-            {data["commanderEnabled"] && (<Fieldset legend={"Commander"}>
+            {evaluateCondition('commanderEnabled', data) && (<Fieldset legend={"Commander"}>
                 <FormTextField id="commander-host" field="commander.host" label="Host" value={getNestedValue(data, "commander.host") ?? ""} onChange={handleChange} required getFieldError={getFieldError}/>
                 <FormSwitchField id="commander-tls" field="commander.tls" label="Enable TLS" checked={!!getNestedValue(data, "commander.tls")} onChange={handleChange}/>
             </Fieldset>)}

@@ -29,10 +29,10 @@ function App() {
           type: object
           label: Administrator
           fields:
-            - { name: user, type: string, required: true, displayType: text, label: User, default: admin }
-            - { name: password, type: string, required: true, displayType: password, label: Password }
+            - { name: user, type: string, required: false, displayType: text, label: User }
+            - { name: password, type: string, required: true, displayType: password, label: Password, condition: "has(admin.user) && admin.user != ''" }
         - name: config
-          required: true
+          condition: has(admin.user) && admin.user == 'admin'
           type: object
           label: Configuration
           fields:

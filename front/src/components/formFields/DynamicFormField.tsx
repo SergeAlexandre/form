@@ -5,6 +5,8 @@ import FormNumberField from "./FormNumberField.tsx";
 import FormTextAreaField from "./FormTextAreaField.tsx";
 import {Fieldset} from 'primereact/fieldset';
 import {getNestedValue} from "../../utils/misc.ts";
+import { evaluate } from '@marcbachmann/cel-js'
+
 
 interface DynamicFormFieldProps {
     parentField: string
@@ -69,6 +71,11 @@ export default function DynamicFormField({
     }
     //console.log("DynamicFormField2", field.name, parentField)
     const fieldId = fieldName.toString().replace(".", "-")
+    if (!isStrEmpty(field.condition)) {
+        if(!evaluate(field.condition, data)) {
+            return
+        }
+    }
     switch (field.displayType) {
         case "text": {
             if (field.size == undefined) {
