@@ -15,11 +15,7 @@ interface context {
 }
 
 function App() {
-    //const [showCard, setShowCard] = useState(false);
     const [context, setContext] = useState<context | null>();
-    // const [showPgadmin, setShowPgadmin] = useState(false);
-    // const [showRedis, setShowRedis] = useState(false);
-    // const [showLdap, setShowLdap] = useState(false);
 
     const ldapCard = `
     fields:
@@ -80,17 +76,6 @@ function App() {
             - { name: tls, type: boolean, label: "Enable TLS" }
    `
 
-    // const ldapSchema = YAML.parse(ldapCard)
-    // const initialLdapValue = buildDefaultData(ldapSchema.fields, "")
-    // const pgAdminSchema = YAML.parse(pgAdminCard)
-    // const initialPgadminValue = buildDefaultData(pgAdminSchema.fields, "")
-    // const redisSchema = YAML.parse(redisCard)
-    // const initialRedisValue = buildDefaultData(redisSchema.fields, "")
-    //console.log(initialLdapValue)
-
-    // var schema
-    // let initialData = {}
-    // let label = "???"
 
     const openPgAdmin = () => {
         const schema = YAML.parse(pgAdminCard);
@@ -100,7 +85,6 @@ function App() {
             label:  "New Pgadmin release",
         }
         setContext(ctx);
-        //setShowCard(true);
     }
 
     const openRedis = () => {
@@ -111,7 +95,6 @@ function App() {
             label:  "New Redis release",
         }
         setContext(ctx);
-        //setShowCard(true);
     }
 
     const openLdap = () => {
@@ -122,7 +105,6 @@ function App() {
             label:  "New Ldap release",
         }
         setContext(ctx);
-        //setShowCard(true);
     }
 
     console.log("context", context)
@@ -136,31 +118,9 @@ function App() {
                 <Button label="New Ldap release" onClick={() => openLdap()} style={{width: 180}}/>
             </div>
 
-
             { context && <Dialog header={context?.label} visible={true} style={{width: 'auto'}} onHide={() => setContext(null)} draggable={false} resizable={false} modal>
                 <DynamicForm onCancel={() =>  setContext(null)} layout={context?.schema} initialValue={context?.initialValues}/>
             </Dialog>}
-
-
-            {/*<Dialog header="New Pgadmin release" visible={showPgadmin} style={{width: 'auto'}} onHide={() => setShowPgadmin(false)} draggable={false} resizable={false} modal>*/}
-            {/*    <DynamicForm onCancel={() => setShowPgadmin(false)} layout={pgAdminSchema} initialValue={initialPgadminValue}/>*/}
-            {/*</Dialog>*/}
-
-            {/*<Dialog header="New Redis release" visible={showRedis} style={{width: 'auto'}} onHide={() => setShowRedis(false)} draggable={false} resizable={false} modal>*/}
-            {/*    <DynamicForm onCancel={() => setShowRedis(false)} layout={redisSchema} initialValue={initialRedisValue}/>*/}
-            {/*</Dialog>*/}
-
-            {/*<Dialog header="New LDAP release" visible={showLdap} style={{width: 'auto'}} onHide={() => setShowLdap(false)} draggable={false} resizable={false} modal>*/}
-            {/*    <DynamicForm onCancel={() => setShowLdap(false)} layout={ldapSchema} initialValue={initialLdapValue}/>*/}
-            {/*</Dialog>*/}
-
-            {/*<Dialog header="New Pgadmin release" visible={showPgadmin} style={{width: 'auto'}} onHide={() => setShowPgadmin(false)} draggable={false} resizable={false} modal>*/}
-            {/*    <PgadminForm onCancel={() => setShowPgadmin(false)}/>*/}
-            {/*</Dialog>*/}
-            {/*<Dialog header="New Redis release" visible={showRedis} style={{width: 'auto'}} onHide={() => setShowRedis(false)} draggable={false} resizable={false} modal>*/}
-            {/*    <RedisForm onCancel={() => setShowRedis(false)}/>*/}
-            {/*</Dialog>*/}
-
         </PrimeReactProvider>
     )
 }
