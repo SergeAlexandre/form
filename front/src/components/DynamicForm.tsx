@@ -67,7 +67,7 @@ export default function DynamicForm({ onCancel, layout, initialValue }: DynamicF
 
     const getFieldError = (field: string): string | undefined => {
         const e: string = getNestedValue(errors, field);
-        console.log("getFieldError("+field+")", e)
+        //console.log("getFieldError("+field+")", e)
         return e
     }
 
