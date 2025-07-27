@@ -4,7 +4,7 @@ import FormTextField from "./formFields/FormTextField";
 import FormSwitchField from "./formFields/FormSwitchField.tsx";
 import FormPasswordField from "./formFields/FormPasswordField";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import { getNestedValue, setNestedValueCopy, setNestedValueInPlace} from "../utils/misc.ts";
+import { getNestedValue, setNestedValue} from "../utils/misc.ts";
 
 interface PgadminFormProps {
     onCancel?: () => void;
@@ -33,29 +33,29 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
         const errs = {}
         const name: string = getNestedValue(d, "name");
         if (isStrEmpty(name)) {
-            setNestedValueInPlace(errs, "name", "This field is required");
+            setNestedValue(errs, "name", "This field is required");
         } else {
             if (name.length > 20) {
-                setNestedValueInPlace(errs, "name", "This name is longer than 20 characters long");
+                setNestedValue(errs, "name", "This name is longer than 20 characters long");
             }
         }
         if (isStrEmpty(getNestedValue(d, "namespace"))) {
-            setNestedValueInPlace(errs, "namespace", "This field is required");
+            setNestedValue(errs, "namespace", "This field is required");
         }
         if (isStrEmpty(getNestedValue(d, "password"))) {
-            setNestedValueInPlace(errs, "password", "This field is required");
+            setNestedValue(errs, "password", "This field is required");
         }
         if (isStrEmpty(getNestedValue(d, "usage"))) {
-            setNestedValueInPlace(errs, "usage", "This field is required");
+            setNestedValue(errs, "usage", "This field is required");
         }
         if (getNestedValue(d, "createNamespace")) {
             //console.log("***********************************************************************");
             if (getNestedValue(d, "namespace") !== "myns") {
-                setNestedValueInPlace(errs, "createNamespace", "Namespace must be 'myns'");
+                setNestedValue(errs, "createNamespace", "Namespace must be 'myns'");
             }
         }
         if (getNestedValue(d, "commanderEnabled") && isStrEmpty(getNestedValue(d, "commander.host"))) {
-            setNestedValueInPlace(errs, "commander.host", "This field is required");
+            setNestedValue(errs, "commander.host", "This field is required");
         }
         return errs
     }
@@ -67,7 +67,12 @@ export default function PgadminForm({ onCancel }: PgadminFormProps) {
 
     const handleChange = (field: string, e: { value: number | boolean | string| null }) => {
         setErrors(new Map())
-        setData((prev: any) => setNestedValueCopy(prev, field, e.value));
+        setData((prev: any) => {
+            const next = {...prev}
+            setNestedValue(next, field, e.value);
+            return next
+        })
+
     };
 
     const handleApply = () => {

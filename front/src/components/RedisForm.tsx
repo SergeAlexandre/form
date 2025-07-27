@@ -3,7 +3,7 @@ import {useState} from "react";
 import FormTextField from "./formFields/FormTextField";
 import FormSwitchField from "./formFields/FormSwitchField.tsx";
 import FormTextAreaField from "./formFields/FormTextAreaField";
-import {getNestedValue, setNestedValueInPlace, setNestedValueCopy} from "../utils/misc.ts";
+import {getNestedValue, setNestedValue} from "../utils/misc.ts";
 import {Fieldset} from 'primereact/fieldset';
 import FormPasswordField from "./formFields/FormPasswordField.tsx";
 import FormNumberField from "./formFields/FormNumberField";
@@ -44,25 +44,25 @@ export default function RedisForm({onCancel}: RedisFormProps) {
         const errs = {}
         const name: string = getNestedValue(d, "name");
         if (isStrEmpty(name)) {
-            setNestedValueInPlace(errs, "name", "This field is required");
+            setNestedValue(errs, "name", "This field is required");
         } else {
             if (name.length > 20) {
-                setNestedValueInPlace(errs, "name", "This name is longer than 20 characters long");
+                setNestedValue(errs, "name", "This name is longer than 20 characters long");
             }
         }
         if (isStrEmpty(getNestedValue(d, "namespace"))) {
-            setNestedValueInPlace(errs, "namespace", "This field is required");
+            setNestedValue(errs, "namespace", "This field is required");
         }
         // if (isStrEmpty(d["password"] as string)) {
         //     errs.set("password", "This field is required")
         // }
         if (isStrEmpty(getNestedValue(d, "commander.host"))) {
             //console.log("****** commander.host is empty");
-            setNestedValueInPlace(errs, "commander.host", "This field is required");
+            setNestedValue(errs, "commander.host", "This field is required");
         }
         const replicas = getNestedValue(d, "redis.replicaCount");
         if (replicas != 1 && replicas != 4) {
-            setNestedValueInPlace(errs, "redis.replicaCount", "This value must be 1 or 4");
+            setNestedValue(errs, "redis.replicaCount", "This value must be 1 or 4");
         }
         return errs
     }
@@ -75,7 +75,11 @@ export default function RedisForm({onCancel}: RedisFormProps) {
 
     const handleChange = (field: string, e: { value: number | boolean | string| null }) => {
         setErrors(new Map())
-        setData((prev: any) => setNestedValueCopy(prev, field, e.value));
+        setData((prev: any) => {
+            const next = {...prev}
+            setNestedValue(next, field, e.value);
+            return next
+        })
     };
 
     const handleApply = () => {

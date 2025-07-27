@@ -4,27 +4,36 @@ WARNING: This function does not modify the object in place, but return a new, mo
 It should be used:  myObj = setNestedValue(myObj, path, value)
 This is intended fir useState usage, where the setter need a different value to refresh the screen.
 */
-
-export function setNestedValueCopy(obj: any, path: string, value: any) {
-    const keys = path.split(".");
-    const lastKey = keys.pop();
-    const newObj = { ...obj };
-    let curr = newObj;
-    for (const key of keys) {
-        curr[key] = { ...curr[key] };
-        curr = curr[key];
-    }
-    curr[lastKey!] = value;
-    return newObj;
-}
+//
+// export function setNestedValueCopy(obj: any, path: string, value: any) {
+//     const keys = path.split(".");
+//     const lastKey = keys.pop();
+//     const newObj = { ...obj };
+//     let curr = newObj;
+//     for (const key of keys) {
+//         curr[key] = { ...curr[key] };
+//         curr = curr[key];
+//     }
+//     curr[lastKey!] = value;
+//     return newObj;
+// }
 
 /*
 This function modifies the object in place instead of creating a copy.
 It should be used: setNestedValueInPlace(myObj, path, value)
 This is useful when you want to modify the original object directly.
+
+If you use this with React state, you must still call setState with a new object reference to trigger a re-render, e.g.:
+
+        setData((prev: any) => {
+            const next = {...prev}
+            setNestedValue(next, field, e.value);
+            return next
+        })
+
 */
 
-export function setNestedValueInPlace(obj: any, path: string, value: any) {
+export function setNestedValue(obj: any, path: string, value: any) {
     const keys = path.split(".");
     const lastKey = keys.pop();
     let curr = obj;
@@ -58,11 +67,11 @@ export function buildDefaultData(fields: any[], path: string) : object {
         //console.log("myPath", myPath)
         switch(field.type) {
             case "object":
-                setNestedValueInPlace(myData, myPath, buildDefaultData(field.fields, path))
+                setNestedValue(myData, myPath, buildDefaultData(field.fields, path))
                 break;
             default: {
                 if (field.default !== undefined) {
-                    setNestedValueInPlace(myData, myPath, field.default)
+                    setNestedValue(myData, myPath, field.default)
                 }
                 break;
             }
