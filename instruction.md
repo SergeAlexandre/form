@@ -118,6 +118,7 @@ Note tooltip is already used to provide some user info.
 
 Change linter configuration to allow 'any' 
 
-
+write a function setNestedValueInPlace(...) same as setNetedValue() but updating the object in place instead of copying it.
+Just add the new function, without modify anything else (Don't touch setNestedValue())
 
 

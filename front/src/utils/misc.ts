@@ -5,7 +5,7 @@ It should be used:  myObj = setNestedValue(myObj, path, value)
 This is intended fir useState usage, where the setter need a different value to refresh the screen.
 */
 
-export function setNestedValue(obj: any, path: string, value: any) {
+export function setNestedValueCopy(obj: any, path: string, value: any) {
     const keys = path.split(".");
     const lastKey = keys.pop();
     const newObj = { ...obj };
@@ -16,6 +16,25 @@ export function setNestedValue(obj: any, path: string, value: any) {
     }
     curr[lastKey!] = value;
     return newObj;
+}
+
+/*
+This function modifies the object in place instead of creating a copy.
+It should be used: setNestedValueInPlace(myObj, path, value)
+This is useful when you want to modify the original object directly.
+*/
+
+export function setNestedValueInPlace(obj: any, path: string, value: any) {
+    const keys = path.split(".");
+    const lastKey = keys.pop();
+    let curr = obj;
+    for (const key of keys) {
+        if (curr[key] == null) {
+            curr[key] = {};
+        }
+        curr = curr[key];
+    }
+    curr[lastKey!] = value;
 }
 
 export function getNestedValue(obj: any, path: string): any | undefined {
@@ -30,7 +49,7 @@ export function getNestedValue(obj: any, path: string): any | undefined {
 
 
 export function buildDefaultData(fields: any[], path: string) : object {
-    let myData: object = {}
+    const myData: object = {}
     fields.forEach((field) => {
         let myPath = field.name
         if (path !== "") {
@@ -39,11 +58,11 @@ export function buildDefaultData(fields: any[], path: string) : object {
         //console.log("myPath", myPath)
         switch(field.type) {
             case "object":
-                myData = setNestedValue(myData, myPath, buildDefaultData(field.fields, path))
+                setNestedValueInPlace(myData, myPath, buildDefaultData(field.fields, path))
                 break;
             default: {
                 if (field.default !== undefined) {
-                    myData = setNestedValue(myData, myPath, field.default)
+                    setNestedValueInPlace(myData, myPath, field.default)
                 }
                 break;
             }

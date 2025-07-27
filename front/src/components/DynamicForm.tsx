@@ -2,7 +2,7 @@
 
 
 import {useState} from "react";
-import {getNestedValue, setNestedValue} from "../utils/misc.ts";
+import {getNestedValue, setNestedValueCopy, setNestedValueInPlace} from "../utils/misc.ts";
 import DynamicFormField from "./formFields/DynamicFormField.tsx"
 import {Button} from "primereact/button";
 
@@ -35,13 +35,13 @@ export default function DynamicForm({ onCancel, layout, initialValue }: DynamicF
                     switch (field.type) {
                         case "string":
                             if (isStrEmpty(val)) {
-                                errs = setNestedValue(errs, myPath, "This field is required")
+                                setNestedValueInPlace(errs, myPath, "This field is required")
                             }
                             break;
                         case "number":
                         case "integer":
                             if (val === undefined || val === null) {
-                                errs = setNestedValue(errs, myPath, "This field is required")
+                                setNestedValueInPlace(errs, myPath, "This field is required")
                             }
                             break;
                         case "boolean":
@@ -73,7 +73,7 @@ export default function DynamicForm({ onCancel, layout, initialValue }: DynamicF
 
     const handleChange = (field: string, e: { value: number | boolean | string| null }) => {
         setErrors(new Map())
-        setData((prev: any) => setNestedValue(prev, field, e.value));
+        setData((prev: any) => setNestedValueCopy(prev, field, e.value));
     };
 
     const handleApply = () => {
