@@ -15,8 +15,8 @@ interface context {
 }
 
 function App() {
-    const [showCard, setShowCard] = useState(false);
-    const [context, setContext] = useState<context>();
+    //const [showCard, setShowCard] = useState(false);
+    const [context, setContext] = useState<context | null>();
     // const [showPgadmin, setShowPgadmin] = useState(false);
     // const [showRedis, setShowRedis] = useState(false);
     // const [showLdap, setShowLdap] = useState(false);
@@ -100,7 +100,7 @@ function App() {
             label:  "New Pgadmin release",
         }
         setContext(ctx);
-        setShowCard(true);
+        //setShowCard(true);
     }
 
     const openRedis = () => {
@@ -111,7 +111,7 @@ function App() {
             label:  "New Redis release",
         }
         setContext(ctx);
-        setShowCard(true);
+        //setShowCard(true);
     }
 
     const openLdap = () => {
@@ -122,7 +122,7 @@ function App() {
             label:  "New Ldap release",
         }
         setContext(ctx);
-        setShowCard(true);
+        //setShowCard(true);
     }
 
     console.log("context", context)
@@ -137,9 +137,9 @@ function App() {
             </div>
 
 
-            <Dialog header={context?.label} visible={showCard} style={{width: 'auto'}} onHide={() => setShowCard(false)} draggable={false} resizable={false} modal>
-                <DynamicForm onCancel={() => setShowCard(false)} layout={context?.schema} initialValue={context?.initialValues}/>
-            </Dialog>
+            { context && <Dialog header={context?.label} visible={true} style={{width: 'auto'}} onHide={() => setContext(null)} draggable={false} resizable={false} modal>
+                <DynamicForm onCancel={() =>  setContext(null)} layout={context?.schema} initialValue={context?.initialValues}/>
+            </Dialog>}
 
 
             {/*<Dialog header="New Pgadmin release" visible={showPgadmin} style={{width: 'auto'}} onHide={() => setShowPgadmin(false)} draggable={false} resizable={false} modal>*/}
