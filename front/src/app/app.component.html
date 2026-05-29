@@ -1,0 +1,22 @@
+<main class="app-shell">
+  <div class="launcher">
+    <button type="button" (click)="openPgAdmin()">New Pgadmin release</button>
+    <button type="button" (click)="openRedis()">New Redis release</button>
+    <button type="button" (click)="openLdap()">New Ldap release</button>
+  </div>
+
+  <div *ngIf="context" class="dialog-backdrop" (click)="closeDialog()">
+    <section class="dialog" role="dialog" aria-modal="true" [attr.aria-label]="context.label" (click)="$event.stopPropagation()">
+      <header>
+        <h1>{{ context.label }}</h1>
+        <button type="button" class="icon-button" aria-label="Close" (click)="closeDialog()">×</button>
+      </header>
+
+      <app-dynamic-form
+        [layout]="context.schema"
+        [initialValue]="context.initialValues"
+        (cancel)="closeDialog()"
+      />
+    </section>
+  </div>
+</main>

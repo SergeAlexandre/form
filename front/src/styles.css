@@ -1,0 +1,225 @@
+html {
+  font-size: 12px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #f6f7f9;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-width: 6rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 4px;
+  padding: 0.45rem 0.8rem;
+  color: #ffffff;
+  background: #2563eb;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button.secondary {
+  border-color: #cbd5e1;
+  color: #334155;
+  background: #ffffff;
+}
+
+button.secondary:hover {
+  background: #f1f5f9;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.launcher {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  padding-top: 3.3rem;
+}
+
+.launcher button {
+  width: 15rem;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1rem;
+  overflow: auto;
+  background: rgba(15, 23, 42, 0.38);
+}
+
+.dialog {
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+}
+
+.dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 1.25rem;
+}
+
+.dialog h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.icon-button {
+  min-width: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: #475569;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.icon-button:hover {
+  background: #f1f5f9;
+}
+
+.dynamic-form {
+  padding: 1.3rem 1.5rem 1.5rem;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+label {
+  min-width: 130px;
+  flex-shrink: 0;
+  color: #475569;
+  font-weight: 600;
+  text-align: right;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0.4rem 0.55rem;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+input[type="checkbox"][role="switch"] {
+  width: 2.8rem;
+  height: 1.45rem;
+  accent-color: #2563eb;
+}
+
+textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.has-error input,
+.has-error textarea {
+  border-color: #b00020;
+}
+
+.field-set {
+  margin: 0.8rem 0 0.7rem;
+  border: 1px solid #d7dee8;
+  border-radius: 6px;
+  padding: 0.9rem 1rem 0.1rem;
+}
+
+.field-set legend {
+  padding: 0 0.4rem;
+  color: #334155;
+  font-weight: 700;
+}
+
+.form-error-popup {
+  position: absolute;
+  top: 1.4rem;
+  left: 15rem;
+  z-index: 10;
+  border: 1px solid #b00020;
+  border-radius: 4px;
+  padding: 0.2em 0.5em;
+  color: #fff0f0;
+  background: #b00020;
+  box-shadow: 0 2px 8px rgba(176, 0, 32, 0.08);
+}
+
+.error-arrow {
+  margin-right: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.form-btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-top: 1rem;
+}
+
+.form-btn-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .dialog {
+    width: 100%;
+  }
+
+  .field {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  label {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .form-error-popup {
+    position: static;
+    margin-top: 0.2rem;
+  }
+
+  .form-btn-row {
+    gap: 1rem;
+  }
+}

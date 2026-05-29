@@ -28,7 +28,7 @@ npm run dev
 validation:
   regex:
   CEL:
-  errorMessage:
+  errorMessage:cd 
 
 condition: <CEL expr>
 
@@ -39,7 +39,6 @@ Required field validation are duplicated on client (optimization to decrease the
 Conditional display is performed on the client.
 
 # TODO:
-- CEL
 - Arrays type
 
 # CEL

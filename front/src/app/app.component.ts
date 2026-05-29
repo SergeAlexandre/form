@@ -1,23 +1,20 @@
-import './App.css'
-import {useState} from 'react';
-import {PrimeReactProvider} from 'primereact/api';
-import {Button} from 'primereact/button';
-import {Dialog} from 'primereact/dialog';
-import {Tooltip} from 'primereact/tooltip';
-import DynamicForm from "./components/DynamicForm.tsx";
-import {buildDefaultData} from "./utils/misc.ts";
-import YAML from "yaml";
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import YAML from 'yaml';
+import { DynamicFormComponent } from './dynamic-form/dynamic-form.component';
+import { DynamicLayout, FormContext } from './form-schema';
+import { buildDefaultData } from './misc';
 
-interface context {
-    schema: any,
-    initialValues: any,
-    label: string
-}
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, DynamicFormComponent],
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+  context: FormContext | null = null;
 
-function App() {
-    const [context, setContext] = useState<context | null>();
-
-    const ldapCard = `
+  private readonly ldapCard = `
     fields:
         - { name: name, type: string, required: true, label: "Release name", tooltip: "This will be the Release name" }
         - { name: namespace, type: string, required: true, label: Namespace, default: "default" }
@@ -40,9 +37,9 @@ function App() {
           fields:
             - { name: user, type: string, required: true, displayType: text, label: User }
             - { name: password, type: string, required: true, displayType: password, label: Password, default: myPassword }
-  `
+  `;
 
-    const pgAdminCard = `
+  private readonly pgAdminCard = `
     fields:
         - { name: name, type: string, required: true, label: "Release name", tooltip: "This will be the Release name" }
         - { name: namespace, type: string, required: true, label: Namespace, default: "default" }
@@ -52,9 +49,9 @@ function App() {
         - { name: user, type: string, required: true, displayType: text, label: Username }
         - { name: password, type: string, required: true, displayType: password, label: Password }
         - { name: usage, type: string, label: Usage, displayType: textArea, tooltip: "Provide an HTML snippet, which will be displayed to the user once the Release will be created. May be a Template." }
-    `
+    `;
 
-    const redisCard = `
+  private readonly redisCard = `
     fields:
         - { name: name, type: string, required: true, label: "Release name", tooltip: "This will be the Release name" }
         - { name: namespace, type: string, required: true, displayType: text, label: Namespace, default: "default" }
@@ -65,8 +62,8 @@ function App() {
           label: Redis
           fields:
               - { name: replicaCount, type: integer, required: true, label: Replicas }
-              - { name: password, type: string, required: true, displayType: password, label: Password, tooltip="The Redis server password" }
-        - { name: commanderEnabled, type: boolean, default: false, displayType: switch, label: "Commander enabled" } 
+              - { name: password, type: string, required: true, displayType: password, label: Password, tooltip: "The Redis server password" }
+        - { name: commanderEnabled, type: boolean, default: false, displayType: switch, label: "Commander enabled" }
         - name: commander
           type: "object"
           label: Commander UI
@@ -74,55 +71,30 @@ function App() {
           fields:
             - { name: host, type: string, required: true, label: "Host", default: "redis-ui" }
             - { name: tls, type: boolean, label: "Enable TLS" }
-   `
+   `;
 
+  openPgAdmin(): void {
+    this.openForm(this.pgAdminCard, 'New Pgadmin release');
+  }
 
-    const openPgAdmin = () => {
-        const schema = YAML.parse(pgAdminCard);
-        const ctx: context = {
-            schema: schema,
-            initialValues:  buildDefaultData(schema.fields, ""),
-            label:  "New Pgadmin release",
-        }
-        setContext(ctx);
-    }
+  openRedis(): void {
+    this.openForm(this.redisCard, 'New Redis release');
+  }
 
-    const openRedis = () => {
-        const schema = YAML.parse(redisCard);
-        const ctx: context = {
-            schema: schema,
-            initialValues:  buildDefaultData(schema.fields, ""),
-            label:  "New Redis release",
-        }
-        setContext(ctx);
-    }
+  openLdap(): void {
+    this.openForm(this.ldapCard, 'New Ldap release');
+  }
 
-    const openLdap = () => {
-        const schema = YAML.parse(ldapCard);
-        const ctx: context = {
-            schema: schema,
-            initialValues:  buildDefaultData(schema.fields, ""),
-            label:  "New Ldap release",
-        }
-        setContext(ctx);
-    }
+  closeDialog(): void {
+    this.context = null;
+  }
 
-    console.log("context", context)
-
-    return (
-        <PrimeReactProvider>
-            <Tooltip target="[data-pr-tooltip]"/>
-            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginTop: 40}}>
-                <Button label="New Pgadmin release" onClick={() => openPgAdmin()} style={{width: 180}}/>
-                <Button label="New Redis release" onClick={() => openRedis()} style={{width: 180}}/>
-                <Button label="New Ldap release" onClick={() => openLdap()} style={{width: 180}}/>
-            </div>
-
-            { context && <Dialog header={context?.label} visible={true} style={{width: 'auto'}} onHide={() => setContext(null)} draggable={false} resizable={false} modal>
-                <DynamicForm onCancel={() =>  setContext(null)} layout={context?.schema} initialValue={context?.initialValues}/>
-            </Dialog>}
-        </PrimeReactProvider>
-    )
+  private openForm(card: string, label: string): void {
+    const schema = YAML.parse(card) as DynamicLayout;
+    this.context = {
+      schema,
+      initialValues: buildDefaultData(schema.fields),
+      label
+    };
+  }
 }
-
-export default App
