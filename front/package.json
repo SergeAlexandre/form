@@ -10,12 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@marcbachmann/cel-js": "^1.0.5",
+    "@marcbachmann/cel-js": "^1.4.1",
     "primeicons": "^7.0.0",
-    "primereact": "^10.9.6",
+    "primereact": "^10.9.8",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "yaml": "^2.8.0"
+    "yaml": "^2.9.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",
