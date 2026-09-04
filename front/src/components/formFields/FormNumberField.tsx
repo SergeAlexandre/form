@@ -1,4 +1,4 @@
-import {InputNumber} from "primereact/inputnumber";
+import { NumberInput, Tooltip } from "@mantine/core";
 
 interface FormNumberFieldProps {
     id: string;
@@ -12,7 +12,7 @@ interface FormNumberFieldProps {
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
 
-    [key: string]: any; // Allow forwarding of other InputNumber props
+    [key: string]: any; // Allow forwarding of other NumberInput props
 }
 
 export default function
@@ -30,33 +30,38 @@ export default function
                         ...inputProps
                     }: FormNumberFieldProps) {
     const error = getFieldError ? getFieldError(field ?? id) : undefined;
+    const labelNode = (
+        <label htmlFor={id} className="block text-sm font-medium mb-2">
+            {label} {required && "*"}
+        </label>
+    );
+    const handleChange = (v: number | string) => {
+        // Normalize Mantine's `number | string` value back to `number | null`
+        const n = (v === "" || v === null || v === undefined) ? null : Number(v);
+        onChange(field, { value: (n !== null && Number.isNaN(n)) ? null : n });
+    };
     return (
         <div className="field" style={{ position: 'relative' }}>
-            <label
-                htmlFor={id}
-                className="block text-sm font-medium mb-2"
-            >
-                {label} {required && "*"}
-            </label>
-            <InputNumber
+            {tooltip ? <Tooltip label={tooltip} withArrow multiline w={260}>{labelNode}</Tooltip> : labelNode}
+            <NumberInput
                 id={id}
-                value={value}
-                onChange={e => onChange(field, e)}
-                maxFractionDigits={maxFractionDigits}
-                inputClassName="w-full"
+                size="xs"
                 required={required}
-                size={size}
-                {...(tooltip ? {tooltip} : {})}
-                invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
+                w={`calc(${size}ch + 4rem)`}
+                value={value ?? ""}
+                onChange={handleChange}
+                allowDecimal={maxFractionDigits > 0}
+                decimalScale={maxFractionDigits}
+                error={error !== undefined}
                 {...inputProps}
             />
             {(error !== undefined) && (
                 <div className="form-error-popup">
                     <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+                        <span className="form-error-arrow">&#9650;</span><span>{error}</span>
                     </small>
                 </div>
             )}
         </div>
     );
-} 
+}

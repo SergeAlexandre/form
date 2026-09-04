@@ -4,7 +4,7 @@
 import {useState} from "react";
 import {getNestedValue, setNestedValue} from "../utils/misc.ts";
 import DynamicFormField from "./formFields/DynamicFormField.tsx"
-import {Button} from "primereact/button";
+import { Button } from "@mantine/core";
 
 interface DynamicFormProps {
     onCancel?: () => void;
@@ -103,11 +103,11 @@ export default function DynamicForm({ onCancel, layout, initialValue }: DynamicF
             ))}
             <div className="form-btn-row">
                 <div>
-                    <Button type="button" label="Cancel" severity="secondary" onClick={handleCancel} className="px-4 form-btn-wide" />
+                    <Button type="button" size="xs" variant="default" onClick={handleCancel} className="form-btn-wide">Cancel</Button>
                 </div>
                 <div className="form-btn-group">
-                    <Button type="button" label="Apply" onClick={handleApply} className="px-4 form-btn-wide" />
-                    <Button type="button" label="OK" onClick={handleOk} className="px-4 form-btn-wide" />
+                    <Button type="button" size="xs" onClick={handleApply} className="form-btn-wide">Apply</Button>
+                    <Button type="button" size="xs" onClick={handleOk} className="form-btn-wide">OK</Button>
                 </div>
             </div>
         </form>

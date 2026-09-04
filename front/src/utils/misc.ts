@@ -57,21 +57,22 @@ export function getNestedValue(obj: any, path: string): any | undefined {
 }
 
 
-export function buildDefaultData(fields: any[], path: string) : object {
+/*
+Builds the initial data object from a schema field list, applying each field's `default`.
+Nesting is handled by recursion: every level returns an object relative to itself, which
+the caller grafts under the parent field name. So field names are always used as-is here,
+never prefixed with the parent path.
+*/
+export function buildDefaultData(fields: any[]) : object {
     const myData: object = {}
     fields.forEach((field) => {
-        let myPath = field.name
-        if (path !== "") {
-            myPath = path + "." + field.name
-        }
-        //console.log("myPath", myPath)
         switch(field.type) {
             case "object":
-                setNestedValue(myData, myPath, buildDefaultData(field.fields, path))
+                setNestedValue(myData, field.name, buildDefaultData(field.fields))
                 break;
             default: {
                 if (field.default !== undefined) {
-                    setNestedValue(myData, myPath, field.default)
+                    setNestedValue(myData, field.name, field.default)
                 }
                 break;
             }

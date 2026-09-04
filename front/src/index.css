@@ -1,14 +1,13 @@
-@import 'primereact/resources/themes/lara-light-blue/theme.css';
-/*@import 'primereact/resources/themes/lara-dark-blue/theme.css';*/
-/*@import 'primereact/resources/themes/mdc-dark-indigo/theme.css';*/
-@import 'primereact/resources/primereact.min.css';
-@import 'primeicons/primeicons.css';
+/*
+ * Mantine base styles are imported from main.tsx (before this file) so that the
+ * rules below can override them.
+ */
 
 html {
   font-size: 12px;
 }
 
-.card, .p-card {
+.card {
   border-radius: 18px;
   padding: 0.1rem 1rem;
   margin: 2rem auto;
@@ -17,40 +16,24 @@ html {
   flex-direction: column;
   align-items: center;
   box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
-  background: var(--surface-card, #fff);
+  background: var(--mantine-color-body, #fff);
 }
 
 .field {
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
   display: flex;
   align-items: center;
   gap: 1.2rem;
   width: 100%;
 }
 
-label {
+.field label {
   font-weight: 600;
   margin-bottom: 0;
   min-width: 130px;
   text-align: right;
   flex-shrink: 0;
-  color: var(--text-color, #495057);
-}
-
-.p-card-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 0rem;
-  letter-spacing: 0.5px;
-  color: var(--primary-color, #2196f3);
-}
-
-.p-inputtext,
-.p-password-input {
-  padding-top: 0.4rem;
-  padding-bottom: 0.4rem;
-  font-size: 0.95rem;
+  color: var(--mantine-color-text, #495057);
 }
 
 .form-btn-wide {
@@ -65,38 +48,25 @@ label {
   align-items: center;
   margin-top: 1rem;
 }
+
 .form-btn-group {
   display: flex;
   gap: 0.5rem;
 }
 
-.p-fieldset-legend {
-  min-height: 1.2em;
-  padding-top: 0.2em;
-  padding-bottom: 0.2em;
-  font-size: 1em;
-}
-
-.p-fieldset {
+.mantine-Fieldset-root {
   margin-top: 0.8rem;
-  margin-bottom: 0.7rem !important;
-  padding-bottom: 0 !important;
+  margin-bottom: 0.7rem;
+  padding: 0.3rem 0.8rem 0.1rem 0.8rem;
 }
 
-.p-fieldset-content {
-  margin-top: 0.2em !important;
-  padding-top: 0.1em !important;
-  margin-bottom: 0 !important;
-  padding-bottom: 0.1em !important;
-}
-
-.p-fieldset-legend {
-  margin-bottom: 0 !important;
+.mantine-Fieldset-legend {
+  font-size: 1em;
+  font-weight: 600;
+  padding: 0 0.4em;
 }
 
 .form-error-popup {
-  /*color: #b00020;*/
-  /*background: #fff0f0;*/
   color: #fff0f0;
   background: #b00020;
   border: 1px solid #b00020;
@@ -111,12 +81,15 @@ label {
   box-shadow: 0 2px 8px 0 rgba(176,0,32,0.08);
 }
 
+.form-error-popup .form-error-arrow {
+  font-size: 0.8em;
+  margin-right: 0.3em;
+  vertical-align: middle;
+}
+
 @media (max-width: 600px) {
-  .card, .p-card {
+  .card {
     padding: 1.2rem 0.5rem;
     max-width: 98vw;
-  }
-  .p-card-title {
-    font-size: 1.3rem;
   }
 }

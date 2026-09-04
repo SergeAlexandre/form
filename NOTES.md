@@ -3,8 +3,7 @@
 
 npm create vite@latest front -- --template react-ts
 cd front
-npm install primereact
-npm install primeicons
+npm install @mantine/core @mantine/hooks
 npm install yaml
 npm install @marcbachmann/cel-js
 

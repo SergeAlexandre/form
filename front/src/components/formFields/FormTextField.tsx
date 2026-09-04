@@ -1,4 +1,4 @@
-import { InputText } from "primereact/inputtext";
+import { TextInput, Tooltip } from "@mantine/core";
 
 interface FormTextFieldProps {
     id: string;
@@ -11,7 +11,7 @@ interface FormTextFieldProps {
     size?: number;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: unknown; // Allow forwarding of other Password props
+    [key: string]: unknown; // Allow forwarding of other TextInput props
 }
 
 export default function FormTextField({
@@ -27,28 +27,31 @@ export default function FormTextField({
     ...inputProps
 }: FormTextFieldProps) {
     const error = getFieldError ? getFieldError(field) : undefined;
+    const labelNode = (
+        <label htmlFor={id} className="block text-sm font-medium mb-2">
+            {label} {required && "*"}
+        </label>
+    );
     return (
         <div className="field" style={{ position: 'relative' }}>
-            <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {label} {required && "*"}
-            </label>
-            <InputText
+            {tooltip ? <Tooltip label={tooltip} withArrow multiline w={260}>{labelNode}</Tooltip> : labelNode}
+            <TextInput
                 id={id}
+                size="xs"
                 required={required}
-                size={size}
-                value={value}
+                w={`calc(${size}ch + 2rem)`}
+                value={value ?? ""}
                 onChange={e => onChange(field, e.target)}
-                tooltip={tooltip}
-                invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
+                error={error !== undefined}
                 {...inputProps}
             />
             {(error !== undefined) && (
                 <div className="form-error-popup">
                     <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+                        <span className="form-error-arrow">&#9650;</span><span>{error}</span>
                     </small>
                 </div>
             )}
         </div>
     );
-} 
+}

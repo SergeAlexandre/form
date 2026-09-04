@@ -121,4 +121,9 @@ Change linter configuration to allow 'any'
 write a function setNestedValueInPlace(...) same as setNetedValue() but updating the object in place instead of copying it.
 Just add the new function, without modify anything else (Don't touch setNestedValue())
 
+----------
+
+This project was build using primeract.
+Due to licensing issue, I would like to replace primeract by mantime (https://mantine.dev/). 
+Could you achieve this while preserving project architecture. In particular, the ability to design form from yaml description.
 

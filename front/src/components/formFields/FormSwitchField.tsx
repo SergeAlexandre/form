@@ -1,4 +1,4 @@
-import { InputSwitch } from "primereact/inputswitch";
+import { Switch, Tooltip } from "@mantine/core";
 
 interface FormBooleanFieldProps {
     id: string;
@@ -8,42 +8,42 @@ interface FormBooleanFieldProps {
     field: string;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: any; // Allow forwarding of other InputSwitch props
+    [key: string]: any; // Allow forwarding of other Switch props
 }
 
 export default function FormSwitchField({
-    id, 
-    label, 
+    id,
+    label,
     checked,
     onChange,
     field,
     tooltip,
     getFieldError,
-    ...switchProps 
+    ...switchProps
 }: FormBooleanFieldProps) {
     const error = getFieldError ? getFieldError(field) : undefined;
+    const labelNode = (
+        <label htmlFor={id} className="block text-sm font-medium mb-0 min-w-[120px]">
+            {label}
+        </label>
+    );
     return (
         <div className="field flex items-center gap-2" style={{ position: 'relative' }}>
-            <label
-                htmlFor={id}
-                className="block text-sm font-medium mb-0 min-w-[120px]"
-            >
-                {label}
-            </label>
-            <InputSwitch
+            {tooltip ? <Tooltip label={tooltip} withArrow multiline w={260}>{labelNode}</Tooltip> : labelNode}
+            <Switch
                 id={id}
+                size="sm"
                 checked={checked}
-                onChange={e => onChange(field, e)}
-                {...(tooltip ? { 'tooltip': tooltip } : {})}
+                onChange={e => onChange(field, { value: e.currentTarget.checked })}
                 {...switchProps}
             />
             {(error !== undefined) && (
                 <div className="form-error-popup">
                     <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+                        <span className="form-error-arrow">&#9650;</span><span>{error}</span>
                     </small>
                 </div>
             )}
         </div>
     );
-} 
+}

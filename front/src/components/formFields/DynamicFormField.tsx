@@ -3,7 +3,7 @@ import FormPasswordField from "./FormPasswordField.tsx";
 import FormSwitchField from "./FormSwitchField.tsx";
 import FormNumberField from "./FormNumberField.tsx";
 import FormTextAreaField from "./FormTextAreaField.tsx";
-import {Fieldset} from 'primereact/fieldset';
+import { Fieldset } from '@mantine/core';
 import {getNestedValue} from "../../utils/misc.ts";
 import { evaluate } from '@marcbachmann/cel-js'
 
@@ -96,13 +96,13 @@ export default function DynamicFormField({
             if (field.size == undefined) {
                 field.size = 3
             }
-            return (<FormNumberField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
+            return (<FormNumberField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} required={field.required} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size} maxFractionDigits={0}  {...inputProps} />)
         }
         case "textArea": {
             if (field.size == undefined) {
                 field.size = 40
             }
-            return (<FormTextAreaField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
+            return (<FormTextAreaField id={fieldId} field={fieldName} label={field.label} value={getNestedValue(data, fieldName)} onChange={onChange} required={field.required} tooltip={field.tooltip} getFieldError={getFieldError} size={field.size}  {...inputProps} />)
         }
         case "fieldSet": {
             return (

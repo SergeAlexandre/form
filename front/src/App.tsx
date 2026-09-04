@@ -1,9 +1,6 @@
 import './App.css'
 import {useState} from 'react';
-import {PrimeReactProvider} from 'primereact/api';
-import {Button} from 'primereact/button';
-import {Dialog} from 'primereact/dialog';
-import {Tooltip} from 'primereact/tooltip';
+import {MantineProvider, Button, Modal} from '@mantine/core';
 import DynamicForm from "./components/DynamicForm.tsx";
 import {buildDefaultData} from "./utils/misc.ts";
 import YAML from "yaml";
@@ -81,7 +78,7 @@ function App() {
         const schema = YAML.parse(pgAdminCard);
         const ctx: context = {
             schema: schema,
-            initialValues:  buildDefaultData(schema.fields, ""),
+            initialValues:  buildDefaultData(schema.fields),
             label:  "New Pgadmin release",
         }
         setContext(ctx);
@@ -91,7 +88,7 @@ function App() {
         const schema = YAML.parse(redisCard);
         const ctx: context = {
             schema: schema,
-            initialValues:  buildDefaultData(schema.fields, ""),
+            initialValues:  buildDefaultData(schema.fields),
             label:  "New Redis release",
         }
         setContext(ctx);
@@ -101,7 +98,7 @@ function App() {
         const schema = YAML.parse(ldapCard);
         const ctx: context = {
             schema: schema,
-            initialValues:  buildDefaultData(schema.fields, ""),
+            initialValues:  buildDefaultData(schema.fields),
             label:  "New Ldap release",
         }
         setContext(ctx);
@@ -110,18 +107,17 @@ function App() {
     console.log("context", context)
 
     return (
-        <PrimeReactProvider>
-            <Tooltip target="[data-pr-tooltip]"/>
+        <MantineProvider>
             <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginTop: 40}}>
-                <Button label="New Pgadmin release" onClick={() => openPgAdmin()} style={{width: 180}}/>
-                <Button label="New Redis release" onClick={() => openRedis()} style={{width: 180}}/>
-                <Button label="New Ldap release" onClick={() => openLdap()} style={{width: 180}}/>
+                <Button onClick={() => openPgAdmin()} style={{width: 180}}>New Pgadmin release</Button>
+                <Button onClick={() => openRedis()} style={{width: 180}}>New Redis release</Button>
+                <Button onClick={() => openLdap()} style={{width: 180}}>New Ldap release</Button>
             </div>
 
-            { context && <Dialog header={context?.label} visible={true} style={{width: 'auto'}} onHide={() => setContext(null)} draggable={false} resizable={false} modal>
+            { context && <Modal title={context?.label} opened={true} size="auto" onClose={() => setContext(null)} centered>
                 <DynamicForm onCancel={() =>  setContext(null)} layout={context?.schema} initialValue={context?.initialValues}/>
-            </Dialog>}
-        </PrimeReactProvider>
+            </Modal>}
+        </MantineProvider>
     )
 }
 

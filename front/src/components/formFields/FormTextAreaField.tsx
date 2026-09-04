@@ -1,4 +1,4 @@
-import { InputTextarea } from "primereact/inputtextarea";
+import { Textarea, Tooltip } from "@mantine/core";
 
 interface FormTextAreaFieldProps {
     id: string;
@@ -11,7 +11,7 @@ interface FormTextAreaFieldProps {
     //onChange: (field: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
     onChange: (field: string, e: any) => void;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: any; // Allow forwarding of other InputTextarea props
+    [key: string]: any; // Allow forwarding of other Textarea props
 }
 
 export default function FormTextAreaField({
@@ -27,32 +27,35 @@ export default function FormTextAreaField({
     ...inputProps
 }: FormTextAreaFieldProps) {
   const error = getFieldError ? getFieldError(field) : undefined;
-  return (
-    <div className="field" style={{ position: 'relative' }}>
-      <label
-        htmlFor={id}
-        className="block text-sm font-medium mb-2"
-      >
+  const labelNode = (
+      <label htmlFor={id} className="block text-sm font-medium mb-2">
         {label} {required && "*"}
       </label>
-      <InputTextarea
+  );
+  return (
+    <div className="field" style={{ position: 'relative' }}>
+      {tooltip ? <Tooltip label={tooltip} withArrow multiline w={260}>{labelNode}</Tooltip> : labelNode}
+      <Textarea
         id={id}
+        size="xs"
         required={required}
-        cols={size}
-        value={value}
+        w={`calc(${size}ch + 2rem)`}
+        autosize
+        minRows={2}
+        maxRows={8}
+        value={value ?? ""}
         onChange={e => onChange(field, e.target)}
-        {...(tooltip ? { tooltip } : {})}
-        invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
+        error={error !== undefined}
         {...inputProps}
       />
       {(error !== undefined) && (
           <div className="form-error-popup">
             <small>
-              <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+              <span className="form-error-arrow">&#9650;</span><span>{error}</span>
             </small>
           </div>
       )}
 
     </div>
   );
-} 
+}

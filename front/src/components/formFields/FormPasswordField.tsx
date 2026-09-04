@@ -1,4 +1,4 @@
-import {Password} from "primereact/password";
+import { PasswordInput, Tooltip } from "@mantine/core";
 
 interface FormPasswordFieldProps {
     id: string;
@@ -11,7 +11,7 @@ interface FormPasswordFieldProps {
     field: string;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: unknown; // Allow forwarding of other Password props
+    [key: string]: unknown; // Allow forwarding of other PasswordInput props
 }
 
 export default function FormPasswordField({
@@ -26,32 +26,32 @@ export default function FormPasswordField({
     getFieldError,
     ...passwordProps
 }: FormPasswordFieldProps) {
-    const inputStyle = size ? {width: `${size}ch`} : undefined;
     const error = getFieldError ? getFieldError(field ?? id) : undefined;
-
+    const labelNode = (
+        <label htmlFor={id} className="block text-sm font-medium mb-2">
+            {label} {required && "*"}
+        </label>
+    );
     return (
         <div className="field" style={{ position: 'relative' }}>
-            <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {label} {required && "*"}
-            </label>
-            <Password
-                inputId={id}
-                value={value}
-                onChange={e => onChange(field, e.target)}
-                toggleMask
+            {tooltip ? <Tooltip label={tooltip} withArrow multiline w={260}>{labelNode}</Tooltip> : labelNode}
+            <PasswordInput
+                id={id}
+                size="xs"
                 required={required}
-                inputStyle={inputStyle}
-                invalid={error !== undefined}
-                {...(tooltip ? {tooltip} : {})}
+                w={`calc(${size}ch + 3rem)`}
+                value={value ?? ""}
+                onChange={e => onChange(field, e.target)}
+                error={error !== undefined}
                 {...passwordProps}
             />
             {(error !== undefined) && (
                 <div className="form-error-popup">
                     <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
+                        <span className="form-error-arrow">&#9650;</span><span>{error}</span>
                     </small>
                 </div>
             )}
         </div>
     );
-} 
+}
