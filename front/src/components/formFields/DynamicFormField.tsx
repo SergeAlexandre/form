@@ -3,7 +3,7 @@ import FormPasswordField from "./FormPasswordField.tsx";
 import FormSwitchField from "./FormSwitchField.tsx";
 import FormNumberField from "./FormNumberField.tsx";
 import FormTextAreaField from "./FormTextAreaField.tsx";
-import {Fieldset} from 'primereact/fieldset';
+import {Card} from 'antd';
 import {getNestedValue} from "../../utils/misc.ts";
 import { evaluate } from '@marcbachmann/cel-js'
 
@@ -73,7 +73,7 @@ export default function DynamicFormField({
     const fieldId = fieldName.toString().replace(".", "-")
     if (!isStrEmpty(field.condition)) {
         if(!evaluate(field.condition, data)) {
-            return
+            return null
         }
     }
     switch (field.displayType) {
@@ -106,11 +106,11 @@ export default function DynamicFormField({
         }
         case "fieldSet": {
             return (
-                <Fieldset legend={field.label}>
+                <Card className="form-fieldset" size="small" title={field.label}>
                     {field.fields.map((field: any, idx: number)  => (
                         <DynamicFormField parentField={fieldName} key={idx} field={field} data={data} onChange={onChange} getFieldError={getFieldError} />
                     ))}
-                </Fieldset>
+                </Card>
             )
         }
         default: {

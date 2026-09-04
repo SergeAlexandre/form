@@ -1,4 +1,6 @@
-import { InputSwitch } from "primereact/inputswitch";
+import { Switch } from "antd";
+import FieldLabel from "./FieldLabel.tsx";
+import FieldError from "./FieldError.tsx";
 
 interface FormBooleanFieldProps {
     id: string;
@@ -8,42 +10,30 @@ interface FormBooleanFieldProps {
     field: string;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: any; // Allow forwarding of other InputSwitch props
+    [key: string]: any; // Allow forwarding of other Switch props
 }
 
 export default function FormSwitchField({
-    id, 
-    label, 
+    id,
+    label,
     checked,
     onChange,
     field,
     tooltip,
     getFieldError,
-    ...switchProps 
+    ...switchProps
 }: FormBooleanFieldProps) {
     const error = getFieldError ? getFieldError(field) : undefined;
     return (
-        <div className="field flex items-center gap-2" style={{ position: 'relative' }}>
-            <label
-                htmlFor={id}
-                className="block text-sm font-medium mb-0 min-w-[120px]"
-            >
-                {label}
-            </label>
-            <InputSwitch
+        <div className="field" style={{ position: 'relative' }}>
+            <FieldLabel id={id} label={label} tooltip={tooltip} />
+            <Switch
                 id={id}
                 checked={checked}
-                onChange={e => onChange(field, e)}
-                {...(tooltip ? { 'tooltip': tooltip } : {})}
+                onChange={value => onChange(field, { value })}
                 {...switchProps}
             />
-            {(error !== undefined) && (
-                <div className="form-error-popup">
-                    <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
-                    </small>
-                </div>
-            )}
+            <FieldError error={error} />
         </div>
     );
-} 
+}

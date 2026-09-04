@@ -1,56 +1,38 @@
-@import 'primereact/resources/themes/lara-light-blue/theme.css';
-/*@import 'primereact/resources/themes/lara-dark-blue/theme.css';*/
-/*@import 'primereact/resources/themes/mdc-dark-indigo/theme.css';*/
-@import 'primereact/resources/primereact.min.css';
-@import 'primeicons/primeicons.css';
-
 html {
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.card, .p-card {
-  border-radius: 18px;
-  padding: 0.1rem 1rem;
-  margin: 2rem auto;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
-  background: var(--surface-card, #fff);
+body {
+  margin: 0;
+  color-scheme: light;
+  background: #f5f5f5;
 }
 
 .field {
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
   display: flex;
   align-items: center;
   gap: 1.2rem;
   width: 100%;
 }
 
-label {
+.field-label {
   font-weight: 600;
   margin-bottom: 0;
   min-width: 130px;
   text-align: right;
   flex-shrink: 0;
-  color: var(--text-color, #495057);
+  cursor: default;
 }
 
-.p-card-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 0rem;
-  letter-spacing: 0.5px;
-  color: var(--primary-color, #2196f3);
+/* Object fields are rendered as a small titled Card acting as a fieldset. */
+.form-fieldset {
+  margin-top: 0.8rem;
+  margin-bottom: 0.7rem;
 }
 
-.p-inputtext,
-.p-password-input {
-  padding-top: 0.4rem;
-  padding-bottom: 0.4rem;
-  font-size: 0.95rem;
+.form-fieldset .ant-card-body > .field:last-child {
+  margin-bottom: 0;
 }
 
 .form-btn-wide {
@@ -65,38 +47,13 @@ label {
   align-items: center;
   margin-top: 1rem;
 }
+
 .form-btn-group {
   display: flex;
   gap: 0.5rem;
 }
 
-.p-fieldset-legend {
-  min-height: 1.2em;
-  padding-top: 0.2em;
-  padding-bottom: 0.2em;
-  font-size: 1em;
-}
-
-.p-fieldset {
-  margin-top: 0.8rem;
-  margin-bottom: 0.7rem !important;
-  padding-bottom: 0 !important;
-}
-
-.p-fieldset-content {
-  margin-top: 0.2em !important;
-  padding-top: 0.1em !important;
-  margin-bottom: 0 !important;
-  padding-bottom: 0.1em !important;
-}
-
-.p-fieldset-legend {
-  margin-bottom: 0 !important;
-}
-
 .form-error-popup {
-  /*color: #b00020;*/
-  /*background: #fff0f0;*/
   color: #fff0f0;
   background: #b00020;
   border: 1px solid #b00020;
@@ -106,17 +63,12 @@ label {
   font-size: 0.95em;
   position: absolute;
   left: 15rem;
-  top: 1.4rem;
+  top: 1.6rem;
   z-index: 10;
-  box-shadow: 0 2px 8px 0 rgba(176,0,32,0.08);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px 0 rgba(176, 0, 32, 0.08);
 }
 
-@media (max-width: 600px) {
-  .card, .p-card {
-    padding: 1.2rem 0.5rem;
-    max-width: 98vw;
-  }
-  .p-card-title {
-    font-size: 1.3rem;
-  }
+.form-error-popup .anticon {
+  margin-right: 0.3em;
 }

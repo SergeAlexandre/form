@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
     "@marcbachmann/cel-js": "^1.4.1",
-    "primeicons": "^7.0.0",
-    "primereact": "^10.9.8",
+    "antd": "^6.6.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "yaml": "^2.9.0"

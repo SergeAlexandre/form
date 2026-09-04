@@ -1,17 +1,18 @@
-import { InputText } from "primereact/inputtext";
+import { Input } from "antd";
+import FieldLabel from "./FieldLabel.tsx";
+import FieldError from "./FieldError.tsx";
 
 interface FormTextFieldProps {
     id: string;
     label: string;
     value: string;
-    //onChange: (field: string, e: React.ChangeEvent<HTMLInputElement>) => void;
     onChange: (field: string, e: any) => void;
     field: string;
     required?: boolean;
     size?: number;
     tooltip?: string;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: unknown; // Allow forwarding of other Password props
+    [key: string]: unknown; // Allow forwarding of other Input props
 }
 
 export default function FormTextField({
@@ -29,26 +30,17 @@ export default function FormTextField({
     const error = getFieldError ? getFieldError(field) : undefined;
     return (
         <div className="field" style={{ position: 'relative' }}>
-            <label htmlFor={id} className="block text-sm font-medium mb-2">
-                {label} {required && "*"}
-            </label>
-            <InputText
+            <FieldLabel id={id} label={label} required={required} tooltip={tooltip} />
+            <Input
                 id={id}
                 required={required}
-                size={size}
-                value={value}
-                onChange={e => onChange(field, e.target)}
-                tooltip={tooltip}
-                invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
+                style={size ? { width: `${size}ch` } : undefined}
+                value={value ?? ""}
+                onChange={e => onChange(field, { value: e.target.value })}
+                status={error !== undefined ? "error" : undefined}
                 {...inputProps}
             />
-            {(error !== undefined) && (
-                <div className="form-error-popup">
-                    <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
-                    </small>
-                </div>
-            )}
+            <FieldError error={error} />
         </div>
     );
-} 
+}

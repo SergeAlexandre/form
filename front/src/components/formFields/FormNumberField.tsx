@@ -1,4 +1,6 @@
-import {InputNumber} from "primereact/inputnumber";
+import { InputNumber } from "antd";
+import FieldLabel from "./FieldLabel.tsx";
+import FieldError from "./FieldError.tsx";
 
 interface FormNumberFieldProps {
     id: string;
@@ -15,48 +17,33 @@ interface FormNumberFieldProps {
     [key: string]: any; // Allow forwarding of other InputNumber props
 }
 
-export default function
-    FormNumberField({
-                        id,
-                        label,
-                        value,
-                        onChange,
-                        field,
-                        required = false,
-                        size = 3,
-                        maxFractionDigits = 0,
-                        tooltip,
-                        getFieldError,
-                        ...inputProps
-                    }: FormNumberFieldProps) {
+export default function FormNumberField({
+    id,
+    label,
+    value,
+    onChange,
+    field,
+    required = false,
+    size = 3,
+    maxFractionDigits = 0,
+    tooltip,
+    getFieldError,
+    ...inputProps
+}: FormNumberFieldProps) {
     const error = getFieldError ? getFieldError(field ?? id) : undefined;
     return (
         <div className="field" style={{ position: 'relative' }}>
-            <label
-                htmlFor={id}
-                className="block text-sm font-medium mb-2"
-            >
-                {label} {required && "*"}
-            </label>
+            <FieldLabel id={id} label={label} required={required} tooltip={tooltip} />
             <InputNumber
                 id={id}
-                value={value}
-                onChange={e => onChange(field, e)}
-                maxFractionDigits={maxFractionDigits}
-                inputClassName="w-full"
-                required={required}
-                size={size}
-                {...(tooltip ? {tooltip} : {})}
-                invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
+                value={value ?? null}
+                onChange={value => onChange(field, { value })}
+                precision={maxFractionDigits}
+                style={size ? { width: `${size + 6}ch` } : undefined}
+                status={error !== undefined ? "error" : undefined}
                 {...inputProps}
             />
-            {(error !== undefined) && (
-                <div className="form-error-popup">
-                    <small>
-                        <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
-                    </small>
-                </div>
-            )}
+            <FieldError error={error} />
         </div>
     );
-} 
+}

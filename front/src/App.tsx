@@ -1,9 +1,6 @@
 import './App.css'
 import {useState} from 'react';
-import {PrimeReactProvider} from 'primereact/api';
-import {Button} from 'primereact/button';
-import {Dialog} from 'primereact/dialog';
-import {Tooltip} from 'primereact/tooltip';
+import {ConfigProvider, Button, Modal} from 'antd';
 import DynamicForm from "./components/DynamicForm.tsx";
 import {buildDefaultData} from "./utils/misc.ts";
 import YAML from "yaml";
@@ -12,6 +9,14 @@ interface context {
     schema: any,
     initialValues: any,
     label: string
+}
+
+// Keep the form compact, close to the original density.
+const theme = {
+    token: {
+        fontSize: 13,
+        controlHeight: 28,
+    },
 }
 
 function App() {
@@ -110,18 +115,17 @@ function App() {
     console.log("context", context)
 
     return (
-        <PrimeReactProvider>
-            <Tooltip target="[data-pr-tooltip]"/>
+        <ConfigProvider theme={theme}>
             <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginTop: 40}}>
-                <Button label="New Pgadmin release" onClick={() => openPgAdmin()} style={{width: 180}}/>
-                <Button label="New Redis release" onClick={() => openRedis()} style={{width: 180}}/>
-                <Button label="New Ldap release" onClick={() => openLdap()} style={{width: 180}}/>
+                <Button type="primary" onClick={() => openPgAdmin()} style={{width: 180}}>New Pgadmin release</Button>
+                <Button type="primary" onClick={() => openRedis()} style={{width: 180}}>New Redis release</Button>
+                <Button type="primary" onClick={() => openLdap()} style={{width: 180}}>New Ldap release</Button>
             </div>
 
-            { context && <Dialog header={context?.label} visible={true} style={{width: 'auto'}} onHide={() => setContext(null)} draggable={false} resizable={false} modal>
-                <DynamicForm onCancel={() =>  setContext(null)} layout={context?.schema} initialValue={context?.initialValues}/>
-            </Dialog>}
-        </PrimeReactProvider>
+            <Modal title={context?.label} open={!!context} width="auto" onCancel={() => setContext(null)} footer={null} destroyOnHidden centered>
+                {context && <DynamicForm onCancel={() =>  setContext(null)} layout={context.schema} initialValue={context.initialValues}/>}
+            </Modal>
+        </ConfigProvider>
     )
 }
 

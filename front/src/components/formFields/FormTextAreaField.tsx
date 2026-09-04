@@ -1,4 +1,6 @@
-import { InputTextarea } from "primereact/inputtextarea";
+import { Input } from "antd";
+import FieldLabel from "./FieldLabel.tsx";
+import FieldError from "./FieldError.tsx";
 
 interface FormTextAreaFieldProps {
     id: string;
@@ -8,10 +10,9 @@ interface FormTextAreaFieldProps {
     value: string;
     field: string;
     tooltip?: string;
-    //onChange: (field: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
     onChange: (field: string, e: any) => void;
     getFieldError?: (field: string) => string | undefined;
-    [key: string]: any; // Allow forwarding of other InputTextarea props
+    [key: string]: any; // Allow forwarding of other Input.TextArea props
 }
 
 export default function FormTextAreaField({
@@ -26,33 +27,21 @@ export default function FormTextAreaField({
     getFieldError,
     ...inputProps
 }: FormTextAreaFieldProps) {
-  const error = getFieldError ? getFieldError(field) : undefined;
-  return (
-    <div className="field" style={{ position: 'relative' }}>
-      <label
-        htmlFor={id}
-        className="block text-sm font-medium mb-2"
-      >
-        {label} {required && "*"}
-      </label>
-      <InputTextarea
-        id={id}
-        required={required}
-        cols={size}
-        value={value}
-        onChange={e => onChange(field, e.target)}
-        {...(tooltip ? { tooltip } : {})}
-        invalid={error !== undefined}   // className={error ? "p-invalid" : ""}
-        {...inputProps}
-      />
-      {(error !== undefined) && (
-          <div className="form-error-popup">
-            <small>
-              <span style={{'fontSize': '0.9rem'}} className="pi pi-angle-up"></span><span>{error}</span>
-            </small>
-          </div>
-      )}
-
-    </div>
-  );
-} 
+    const error = getFieldError ? getFieldError(field) : undefined;
+    return (
+        <div className="field" style={{ position: 'relative' }}>
+            <FieldLabel id={id} label={label} required={required} tooltip={tooltip} />
+            <Input.TextArea
+                id={id}
+                required={required}
+                rows={3}
+                style={size ? { width: `${size}ch` } : undefined}
+                value={value ?? ""}
+                onChange={e => onChange(field, { value: e.target.value })}
+                status={error !== undefined ? "error" : undefined}
+                {...inputProps}
+            />
+            <FieldError error={error} />
+        </div>
+    );
+}
